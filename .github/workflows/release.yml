@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build-and-release:
-    name: Build Android APK and iOS Simulator app
+    name: Build Android APK
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -40,7 +40,7 @@ jobs:
             exit 1
           fi
 
-          node -e "const fs=require('fs');const p='app.json';const c=JSON.parse(fs.readFileSync(p,'utf8'));const version=process.env.GITHUB_REF_NAME.replace(/^v/,'');if(!/^\d+\.\d+\.\d+$/.test(version)){throw new Error('Release tags must use vMAJOR.MINOR.PATCH, for example v1.0.0')}c.expo.version=version;c.expo.android.versionCode=Number(process.env.GITHUB_RUN_NUMBER);c.expo.ios.buildNumber=String(process.env.GITHUB_RUN_NUMBER);fs.writeFileSync(p,JSON.stringify(c,null,2)+'\n');"
+          node -e "const fs=require('fs');const p='app.json';const c=JSON.parse(fs.readFileSync(p,'utf8'));const version=process.env.GITHUB_REF_NAME.replace(/^v/,'');if(!/^\d+\.\d+\.\d+$/.test(version)){throw new Error('Release tags must use vMAJOR.MINOR.PATCH, for example v1.0.0')}c.expo.version=version;c.expo.android.versionCode=Number(process.env.GITHUB_RUN_NUMBER);fs.writeFileSync(p,JSON.stringify(c,null,2)+'\n');"
 
       - name: Link or create Expo project
         env:
@@ -56,16 +56,6 @@ jobs:
           eas build:download --build-id "$BUILD_ID" --json --non-interactive > android-download.json
           node -e "const fs=require('fs');const d=JSON.parse(fs.readFileSync('android-download.json','utf8'));if(!d.path)throw new Error('Could not find the downloaded Android APK');fs.copyFileSync(d.path,'Lumina-Pads-android.apk')"
 
-      - name: Build iOS Simulator app
-        run: eas build --platform ios --profile preview --non-interactive --wait --json > ios-build.json
-
-      - name: Download iOS Simulator app
-        run: |
-          BUILD_ID="$(node -e "const d=JSON.parse(require('fs').readFileSync('ios-build.json','utf8'));const b=Array.isArray(d)?d[0]:d;if(!b?.id)throw new Error('Could not read the iOS build ID');process.stdout.write(b.id)")"
-          eas build:download --build-id "$BUILD_ID" --json --non-interactive > ios-download.json
-          APP_PATH="$(node -e "const d=JSON.parse(require('fs').readFileSync('ios-download.json','utf8'));if(!d.path)throw new Error('Could not find the downloaded iOS app');process.stdout.write(d.path)")"
-          tar -czf Lumina-Pads-ios-simulator.tar.gz -C "$(dirname "$APP_PATH")" "$(basename "$APP_PATH")"
-
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
@@ -73,7 +63,5 @@ jobs:
           generate_release_notes: true
           body: |
             Android: APK para instalação direta em aparelho ou emulador.
-            iOS: aplicativo para iOS Simulator (não é instalável em iPhone físico).
           files: |
             Lumina-Pads-android.apk
-            Lumina-Pads-ios-simulator.tar.gz

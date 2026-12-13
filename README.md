@@ -24,7 +24,6 @@ Os `require()` estáticos são necessários para o Metro incluir os novos arquiv
 Ao enviar uma tag no formato `vMAJOR.MINOR.PATCH` (por exemplo, `v1.0.0`), a GitHub Action cria uma release com:
 
 - APK Android instalável diretamente em aparelho ou emulador.
-- Build de iOS Simulator compactado para testes no simulador do Xcode.
 
 Configure no repositório GitHub:
 
@@ -32,4 +31,4 @@ Configure no repositório GitHub:
 2. A variável `EXPO_ACCOUNT` com o nome da conta Expo que será dona do projeto.
 3. Crie e envie uma tag de versão, por exemplo `git tag v1.0.0` e `git push origin v1.0.0`.
 
-A Action cria ou vincula o projeto Expo e executa os builds pelo EAS. O build de iOS é para simulador; instalar em iPhone físico ou publicar nas lojas exige certificados e contas de desenvolvedor.
+A Action cria ou vincula o projeto Expo e executa o build Android pelo EAS.
