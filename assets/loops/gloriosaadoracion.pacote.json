@@ -1,0 +1,572 @@
+{
+  "format": "musicas-e-pads-loop-package",
+  "version": 1,
+  "exportedAt": "2026-12-13T16:00:05.638Z",
+  "name": "GloriosaAdoracion",
+  "description": "Importado do pack NuevoWorshipLatino (WorshipLatino_SX600.ppf, Yamaha .ppf) — ritmo GloriosaAdoracion extraído, só bateria e percussão.",
+  "repeatsRule": "multiply",
+  "neutral": true,
+  "sections": [
+    {
+      "role": "intro",
+      "repeats": 1,
+      "part": {
+        "name": "GloriosaAdoracion — Intro A",
+        "type": "intro",
+        "bars": 1,
+        "stepsPerBar": 16,
+        "totalSteps": 16,
+        "bpmPreview": 70,
+        "events": [
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 0,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 8,
+            "velocity": 118
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 12,
+            "velocity": 122
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 15,
+            "velocity": 122
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "a",
+      "repeats": 1,
+      "part": {
+        "name": "GloriosaAdoracion — Main A",
+        "type": "a",
+        "bars": 2,
+        "stepsPerBar": 16,
+        "totalSteps": 32,
+        "bpmPreview": 70,
+        "events": [
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 0,
+            "velocity": 65
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 118
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 6,
+            "velocity": 45
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 8,
+            "velocity": 78
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 12,
+            "velocity": 118
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 12,
+            "velocity": 111
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 12,
+            "velocity": 63
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 16,
+            "velocity": 75
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 20,
+            "velocity": 114
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 22,
+            "velocity": 57
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 24,
+            "velocity": 81
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 28,
+            "velocity": 122
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 28,
+            "velocity": 111
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 28,
+            "velocity": 71
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "fill",
+      "repeats": 1,
+      "part": {
+        "name": "GloriosaAdoracion — Fill In AA",
+        "type": "fill",
+        "bars": 1,
+        "stepsPerBar": 16,
+        "totalSteps": 16,
+        "bpmPreview": 70,
+        "events": [
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 114
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 6,
+            "velocity": 57
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 8,
+            "velocity": 81
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 11,
+            "velocity": 62
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 12,
+            "velocity": 122
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 12,
+            "velocity": 111
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 12,
+            "velocity": 106
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 12,
+            "velocity": 71
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 14,
+            "velocity": 81
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 15,
+            "velocity": 59
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 15,
+            "velocity": 75
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "b",
+      "repeats": 1,
+      "part": {
+        "name": "GloriosaAdoracion — Main B",
+        "type": "b",
+        "bars": 2,
+        "stepsPerBar": 16,
+        "totalSteps": 32,
+        "bpmPreview": 70,
+        "events": [
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 0,
+            "velocity": 81
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 0,
+            "velocity": 112
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 0,
+            "velocity": 122
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 2,
+            "velocity": 38
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 2,
+            "velocity": 50
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 4,
+            "velocity": 84
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 4,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 122
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 6,
+            "velocity": 21
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 6,
+            "velocity": 100
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 6,
+            "velocity": 49
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 8,
+            "velocity": 47
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 8,
+            "velocity": 124
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 8,
+            "velocity": 104
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 10,
+            "velocity": 7
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 10,
+            "velocity": 41
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 12,
+            "velocity": 127
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 12,
+            "velocity": 73
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 12,
+            "velocity": 118
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 12,
+            "velocity": 111
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 14,
+            "velocity": 25
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 14,
+            "velocity": 40
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 16,
+            "velocity": 71
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 16,
+            "velocity": 100
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 16,
+            "velocity": 101
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 18,
+            "velocity": 31
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 18,
+            "velocity": 39
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 20,
+            "velocity": 85
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 20,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 20,
+            "velocity": 111
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 22,
+            "velocity": 11
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 22,
+            "velocity": 106
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 22,
+            "velocity": 45
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 24,
+            "velocity": 78
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 24,
+            "velocity": 124
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 24,
+            "velocity": 111
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 26,
+            "velocity": 37
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 26,
+            "velocity": 48
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 28,
+            "velocity": 127
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 28,
+            "velocity": 96
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 28,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 28,
+            "velocity": 114
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 30,
+            "velocity": 40
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 30,
+            "velocity": 81
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "ending",
+      "repeats": 1,
+      "part": {
+        "name": "GloriosaAdoracion — Ending A",
+        "type": "ending",
+        "bars": 1,
+        "stepsPerBar": 16,
+        "totalSteps": 16,
+        "bpmPreview": 70,
+        "events": [
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 0,
+            "velocity": 104
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 0,
+            "velocity": 111
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 0,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 0,
+            "velocity": 107
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 0,
+            "velocity": 121
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 15,
+            "velocity": 107
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 15,
+            "velocity": 124
+          }
+        ],
+        "chordTracks": []
+      }
+    }
+  ]
+}

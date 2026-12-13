@@ -1,0 +1,1238 @@
+{
+  "format": "musicas-e-pads-loop-package",
+  "version": 1,
+  "exportedAt": "2026-12-13T16:00:05.635Z",
+  "name": "AlabanzaSynth90s",
+  "description": "Importado do pack NuevoWorshipLatino (WorshipLatino_SX600.ppf, Yamaha .ppf) — ritmo AlabanzaSynth90s extraído, só bateria e percussão.",
+  "repeatsRule": "multiply",
+  "neutral": true,
+  "sections": [
+    {
+      "role": "intro",
+      "repeats": 1,
+      "part": {
+        "name": "AlabanzaSynth90s — Intro A",
+        "type": "intro",
+        "bars": 1,
+        "stepsPerBar": 16,
+        "totalSteps": 16,
+        "bpmPreview": 100,
+        "events": [
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 0,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 108
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 8,
+            "velocity": 108
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 12,
+            "velocity": 108
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "a",
+      "repeats": 1,
+      "part": {
+        "name": "AlabanzaSynth90s — Main A",
+        "type": "a",
+        "bars": 4,
+        "stepsPerBar": 16,
+        "totalSteps": 64,
+        "bpmPreview": 100,
+        "events": [
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 0,
+            "velocity": 124
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 0,
+            "velocity": 65
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 65
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 6,
+            "velocity": 63
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 8,
+            "velocity": 124
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 8,
+            "velocity": 67
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 12,
+            "velocity": 58
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 16,
+            "velocity": 123
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 16,
+            "velocity": 69
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 20,
+            "velocity": 45
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 22,
+            "velocity": 123
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 22,
+            "velocity": 70
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 24,
+            "velocity": 124
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 24,
+            "velocity": 69
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 28,
+            "velocity": 124
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 28,
+            "velocity": 69
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 32,
+            "velocity": 123
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 32,
+            "velocity": 67
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 36,
+            "velocity": 43
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 38,
+            "velocity": 67
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 40,
+            "velocity": 124
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 40,
+            "velocity": 72
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 44,
+            "velocity": 52
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 47,
+            "velocity": 115
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 48,
+            "velocity": 123
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 48,
+            "velocity": 79
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 52,
+            "velocity": 56
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 54,
+            "velocity": 70
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 55,
+            "velocity": 120
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 56,
+            "velocity": 123
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 56,
+            "velocity": 65
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 59,
+            "velocity": 114
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 60,
+            "velocity": 82
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 60,
+            "velocity": 124
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 63,
+            "velocity": 107
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "fill",
+      "repeats": 1,
+      "part": {
+        "name": "AlabanzaSynth90s — Fill In AA",
+        "type": "fill",
+        "bars": 1,
+        "stepsPerBar": 16,
+        "totalSteps": 16,
+        "bpmPreview": 100,
+        "events": [
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 0,
+            "velocity": 123
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 0,
+            "velocity": 79
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 3,
+            "velocity": 114
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 56
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 6,
+            "velocity": 100
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 7,
+            "velocity": 120
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 8,
+            "velocity": 123
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 8,
+            "velocity": 65
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 10,
+            "velocity": 117
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 12,
+            "velocity": 82
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 12,
+            "velocity": 114
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 13,
+            "velocity": 86
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 14,
+            "velocity": 100
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 15,
+            "velocity": 107
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 15,
+            "velocity": 101
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "b",
+      "repeats": 1,
+      "part": {
+        "name": "AlabanzaSynth90s — Main B",
+        "type": "b",
+        "bars": 4,
+        "stepsPerBar": 16,
+        "totalSteps": 64,
+        "bpmPreview": 100,
+        "events": [
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 0,
+            "velocity": 120
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 0,
+            "velocity": 112
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 0,
+            "velocity": 91
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 0,
+            "velocity": 110
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 2,
+            "velocity": 76
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 2,
+            "velocity": 47
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 2,
+            "velocity": 44
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 3,
+            "velocity": 54
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 4,
+            "velocity": 120
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 112
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 4,
+            "velocity": 122
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 4,
+            "velocity": 54
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 4,
+            "velocity": 99
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 6,
+            "velocity": 69
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 6,
+            "velocity": 60
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 6,
+            "velocity": 28
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 7,
+            "velocity": 58
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 7,
+            "velocity": 67
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 8,
+            "velocity": 123
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 8,
+            "velocity": 112
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 8,
+            "velocity": 47
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 8,
+            "velocity": 103
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 10,
+            "velocity": 84
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 10,
+            "velocity": 59
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 10,
+            "velocity": 22
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 11,
+            "velocity": 52
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 12,
+            "velocity": 117
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 12,
+            "velocity": 112
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 12,
+            "velocity": 118
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 12,
+            "velocity": 24
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 12,
+            "velocity": 102
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 14,
+            "velocity": 63
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 14,
+            "velocity": 43
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 14,
+            "velocity": 29
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 16,
+            "velocity": 123
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 16,
+            "velocity": 112
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 16,
+            "velocity": 51
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 16,
+            "velocity": 113
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 18,
+            "velocity": 86
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 18,
+            "velocity": 80
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 18,
+            "velocity": 32
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 19,
+            "velocity": 43
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 20,
+            "velocity": 120
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 20,
+            "velocity": 112
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 20,
+            "velocity": 115
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 20,
+            "velocity": 58
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 20,
+            "velocity": 99
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 22,
+            "velocity": 76
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 22,
+            "velocity": 45
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 22,
+            "velocity": 23
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 23,
+            "velocity": 48
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 23,
+            "velocity": 65
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 24,
+            "velocity": 123
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 24,
+            "velocity": 112
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 24,
+            "velocity": 58
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 24,
+            "velocity": 102
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 26,
+            "velocity": 98
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 26,
+            "velocity": 39
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 26,
+            "velocity": 24
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 27,
+            "velocity": 50
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 28,
+            "velocity": 123
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 28,
+            "velocity": 112
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 28,
+            "velocity": 122
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 28,
+            "velocity": 106
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 29,
+            "velocity": 58
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 30,
+            "velocity": 61
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 30,
+            "velocity": 80
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 30,
+            "velocity": 23
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 32,
+            "velocity": 116
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 32,
+            "velocity": 112
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 32,
+            "velocity": 60
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 32,
+            "velocity": 103
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 34,
+            "velocity": 91
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 34,
+            "velocity": 65
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 34,
+            "velocity": 25
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 35,
+            "velocity": 52
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 36,
+            "velocity": 120
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 36,
+            "velocity": 112
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 36,
+            "velocity": 122
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 36,
+            "velocity": 56
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 36,
+            "velocity": 102
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 38,
+            "velocity": 81
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 38,
+            "velocity": 73
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 38,
+            "velocity": 23
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 39,
+            "velocity": 43
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 39,
+            "velocity": 67
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 40,
+            "velocity": 120
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 40,
+            "velocity": 112
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 40,
+            "velocity": 63
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 40,
+            "velocity": 103
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 42,
+            "velocity": 88
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 42,
+            "velocity": 77
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 42,
+            "velocity": 23
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 43,
+            "velocity": 48
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 44,
+            "velocity": 120
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 44,
+            "velocity": 112
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 44,
+            "velocity": 118
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 44,
+            "velocity": 71
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 44,
+            "velocity": 103
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 46,
+            "velocity": 70
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 46,
+            "velocity": 55
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 46,
+            "velocity": 25
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 48,
+            "velocity": 120
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 48,
+            "velocity": 112
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 48,
+            "velocity": 86
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 48,
+            "velocity": 102
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 50,
+            "velocity": 91
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 50,
+            "velocity": 57
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 50,
+            "velocity": 23
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 51,
+            "velocity": 58
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 52,
+            "velocity": 120
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 52,
+            "velocity": 112
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 52,
+            "velocity": 118
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 52,
+            "velocity": 76
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 52,
+            "velocity": 103
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 54,
+            "velocity": 86
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 54,
+            "velocity": 58
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 54,
+            "velocity": 25
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 55,
+            "velocity": 43
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 55,
+            "velocity": 60
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 56,
+            "velocity": 120
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 56,
+            "velocity": 112
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 56,
+            "velocity": 76
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 56,
+            "velocity": 103
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 58,
+            "velocity": 65
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 58,
+            "velocity": 49
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 58,
+            "velocity": 23
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 60,
+            "velocity": 123
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 60,
+            "velocity": 112
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 60,
+            "velocity": 123
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 60,
+            "velocity": 73
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 60,
+            "velocity": 107
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 62,
+            "velocity": 53
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 62,
+            "velocity": 63
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 62,
+            "velocity": 36
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 63,
+            "velocity": 55
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "ending",
+      "repeats": 1,
+      "part": {
+        "name": "AlabanzaSynth90s — Ending A",
+        "type": "ending",
+        "bars": 1,
+        "stepsPerBar": 16,
+        "totalSteps": 16,
+        "bpmPreview": 100,
+        "events": [
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 0,
+            "velocity": 120
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 0,
+            "velocity": 106
+          }
+        ],
+        "chordTracks": []
+      }
+    }
+  ]
+}

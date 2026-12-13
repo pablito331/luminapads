@@ -1,0 +1,1046 @@
+{
+  "format": "musicas-e-pads-loop-package",
+  "version": 1,
+  "exportedAt": "2026-12-13T16:00:05.636Z",
+  "name": "BaladaCristiana",
+  "description": "Importado do pack NuevoWorshipLatino (WorshipLatino_SX600.ppf, Yamaha .ppf) — ritmo BaladaCristiana extraído, só bateria e percussão.",
+  "repeatsRule": "multiply",
+  "neutral": true,
+  "sections": [
+    {
+      "role": "intro",
+      "repeats": 1,
+      "part": {
+        "name": "BaladaCristiana — Intro A",
+        "type": "intro",
+        "bars": 1,
+        "stepsPerBar": 16,
+        "totalSteps": 16,
+        "bpmPreview": 60,
+        "events": [
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 0,
+            "velocity": 55
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 45
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 8,
+            "velocity": 45
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 11,
+            "velocity": 31
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 12,
+            "velocity": 57
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 12,
+            "velocity": 45
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 14,
+            "velocity": 78
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 14,
+            "velocity": 22
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 15,
+            "velocity": 72
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "a",
+      "repeats": 1,
+      "part": {
+        "name": "BaladaCristiana — Main A",
+        "type": "a",
+        "bars": 4,
+        "stepsPerBar": 16,
+        "totalSteps": 64,
+        "bpmPreview": 60,
+        "events": [
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 0,
+            "velocity": 52
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 0,
+            "velocity": 18
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 2,
+            "velocity": 9
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 34
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 6,
+            "velocity": 9
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 7,
+            "velocity": 33
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 8,
+            "velocity": 52
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 8,
+            "velocity": 18
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 10,
+            "velocity": 9
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 12,
+            "velocity": 74
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 12,
+            "velocity": 34
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 14,
+            "velocity": 9
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 16,
+            "velocity": 52
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 16,
+            "velocity": 18
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 18,
+            "velocity": 9
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 20,
+            "velocity": 34
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 22,
+            "velocity": 9
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 23,
+            "velocity": 33
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 24,
+            "velocity": 52
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 24,
+            "velocity": 18
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 26,
+            "velocity": 9
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 28,
+            "velocity": 74
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 28,
+            "velocity": 34
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 30,
+            "velocity": 9
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 32,
+            "velocity": 52
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 32,
+            "velocity": 18
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 34,
+            "velocity": 9
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 36,
+            "velocity": 34
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 38,
+            "velocity": 9
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 39,
+            "velocity": 33
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 40,
+            "velocity": 52
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 40,
+            "velocity": 18
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 42,
+            "velocity": 9
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 44,
+            "velocity": 74
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 44,
+            "velocity": 34
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 46,
+            "velocity": 9
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 48,
+            "velocity": 52
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 48,
+            "velocity": 18
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 50,
+            "velocity": 9
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 52,
+            "velocity": 34
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 54,
+            "velocity": 9
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 55,
+            "velocity": 33
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 56,
+            "velocity": 52
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 56,
+            "velocity": 18
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 58,
+            "velocity": 9
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 60,
+            "velocity": 74
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 60,
+            "velocity": 34
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 62,
+            "velocity": 34
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 62,
+            "velocity": 9
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "fill",
+      "repeats": 1,
+      "part": {
+        "name": "BaladaCristiana — Fill In AA",
+        "type": "fill",
+        "bars": 1,
+        "stepsPerBar": 16,
+        "totalSteps": 16,
+        "bpmPreview": 60,
+        "events": [
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 0,
+            "velocity": 52
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 0,
+            "velocity": 18
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 2,
+            "velocity": 9
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 34
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 6,
+            "velocity": 9
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 7,
+            "velocity": 33
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 8,
+            "velocity": 52
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 8,
+            "velocity": 18
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 10,
+            "velocity": 9
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 11,
+            "velocity": 36
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 12,
+            "velocity": 74
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 12,
+            "velocity": 34
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 14,
+            "velocity": 88
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 14,
+            "velocity": 22
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 15,
+            "velocity": 72
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "b",
+      "repeats": 1,
+      "part": {
+        "name": "BaladaCristiana — Main B",
+        "type": "b",
+        "bars": 4,
+        "stepsPerBar": 16,
+        "totalSteps": 64,
+        "bpmPreview": 60,
+        "events": [
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 0,
+            "velocity": 60
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 0,
+            "velocity": 70
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 0,
+            "velocity": 39
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 2,
+            "velocity": 21
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 2,
+            "velocity": 23
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 4,
+            "velocity": 115
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 4,
+            "velocity": 94
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 76
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 6,
+            "velocity": 21
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 6,
+            "velocity": 22
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 7,
+            "velocity": 51
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 8,
+            "velocity": 60
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 8,
+            "velocity": 70
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 8,
+            "velocity": 39
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 10,
+            "velocity": 21
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 10,
+            "velocity": 23
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 12,
+            "velocity": 115
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 12,
+            "velocity": 94
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 12,
+            "velocity": 76
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 14,
+            "velocity": 21
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 14,
+            "velocity": 22
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 16,
+            "velocity": 60
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 16,
+            "velocity": 70
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 16,
+            "velocity": 39
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 18,
+            "velocity": 21
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 18,
+            "velocity": 23
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 20,
+            "velocity": 115
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 20,
+            "velocity": 94
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 20,
+            "velocity": 76
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 22,
+            "velocity": 21
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 22,
+            "velocity": 22
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 23,
+            "velocity": 51
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 24,
+            "velocity": 60
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 24,
+            "velocity": 70
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 24,
+            "velocity": 39
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 26,
+            "velocity": 21
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 26,
+            "velocity": 23
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 28,
+            "velocity": 115
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 28,
+            "velocity": 94
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 28,
+            "velocity": 76
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 30,
+            "velocity": 21
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 30,
+            "velocity": 45
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 30,
+            "velocity": 19
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 32,
+            "velocity": 60
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 32,
+            "velocity": 70
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 32,
+            "velocity": 39
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 34,
+            "velocity": 21
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 34,
+            "velocity": 23
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 36,
+            "velocity": 115
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 36,
+            "velocity": 94
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 36,
+            "velocity": 76
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 38,
+            "velocity": 21
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 38,
+            "velocity": 22
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 39,
+            "velocity": 51
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 40,
+            "velocity": 60
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 40,
+            "velocity": 70
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 40,
+            "velocity": 39
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 42,
+            "velocity": 21
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 42,
+            "velocity": 23
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 44,
+            "velocity": 115
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 44,
+            "velocity": 94
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 44,
+            "velocity": 76
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 46,
+            "velocity": 21
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 46,
+            "velocity": 22
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 48,
+            "velocity": 60
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 48,
+            "velocity": 70
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 48,
+            "velocity": 39
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 50,
+            "velocity": 21
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 50,
+            "velocity": 23
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 52,
+            "velocity": 115
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 52,
+            "velocity": 94
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 52,
+            "velocity": 76
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 54,
+            "velocity": 21
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 54,
+            "velocity": 22
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 55,
+            "velocity": 51
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 56,
+            "velocity": 60
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 56,
+            "velocity": 70
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 56,
+            "velocity": 39
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 58,
+            "velocity": 21
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 58,
+            "velocity": 23
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 60,
+            "velocity": 115
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 60,
+            "velocity": 94
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 60,
+            "velocity": 76
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 62,
+            "velocity": 21
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 62,
+            "velocity": 34
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 62,
+            "velocity": 22
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "ending",
+      "repeats": 1,
+      "part": {
+        "name": "BaladaCristiana — Ending A",
+        "type": "ending",
+        "bars": 1,
+        "stepsPerBar": 16,
+        "totalSteps": 16,
+        "bpmPreview": 60,
+        "events": [
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 0,
+            "velocity": 70
+          }
+        ],
+        "chordTracks": []
+      }
+    }
+  ]
+}

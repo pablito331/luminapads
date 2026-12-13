@@ -1,0 +1,442 @@
+{
+  "choir-in-the-skies": {
+    "name": "Choir in the Skies",
+    "tracks": [
+      {
+        "note": "C",
+        "quality": "neutral",
+        "file": "C.m4a",
+        "durationSec": 43.0,
+        "sizeBytes": 873621
+      },
+      {
+        "note": "Cs",
+        "quality": "neutral",
+        "file": "Cs.m4a",
+        "durationSec": 40.5,
+        "sizeBytes": 821796
+      },
+      {
+        "note": "D",
+        "quality": "neutral",
+        "file": "D.m4a",
+        "durationSec": 41.0,
+        "sizeBytes": 831753
+      },
+      {
+        "note": "Ds",
+        "quality": "neutral",
+        "file": "Ds.m4a",
+        "durationSec": 41.25,
+        "sizeBytes": 838007
+      },
+      {
+        "note": "E",
+        "quality": "neutral",
+        "file": "E.m4a",
+        "durationSec": 37.25,
+        "sizeBytes": 755071
+      },
+      {
+        "note": "F",
+        "quality": "neutral",
+        "file": "F.m4a",
+        "durationSec": 45.0,
+        "sizeBytes": 913367
+      },
+      {
+        "note": "Fs",
+        "quality": "neutral",
+        "file": "Fs.m4a",
+        "durationSec": 42.75,
+        "sizeBytes": 868022
+      },
+      {
+        "note": "G",
+        "quality": "neutral",
+        "file": "G.m4a",
+        "durationSec": 40.75,
+        "sizeBytes": 828504
+      },
+      {
+        "note": "Gs",
+        "quality": "neutral",
+        "file": "Gs.m4a",
+        "durationSec": 38.5,
+        "sizeBytes": 782146
+      },
+      {
+        "note": "A",
+        "quality": "neutral",
+        "file": "A.m4a",
+        "durationSec": 42.75,
+        "sizeBytes": 867677
+      },
+      {
+        "note": "As",
+        "quality": "neutral",
+        "file": "As.m4a",
+        "durationSec": 40.5,
+        "sizeBytes": 821863
+      },
+      {
+        "note": "B",
+        "quality": "neutral",
+        "file": "B.m4a",
+        "durationSec": 45.0,
+        "sizeBytes": 914698
+      }
+    ]
+  },
+  "doctor-shimmer": {
+    "name": "Doctor Shimmer",
+    "tracks": [
+      {
+        "note": "C",
+        "quality": "neutral",
+        "file": "C.m4a",
+        "durationSec": 40.5,
+        "sizeBytes": 820266
+      },
+      {
+        "note": "Cs",
+        "quality": "neutral",
+        "file": "Cs.m4a",
+        "durationSec": 36.25,
+        "sizeBytes": 732910
+      },
+      {
+        "note": "D",
+        "quality": "neutral",
+        "file": "D.m4a",
+        "durationSec": 36.0,
+        "sizeBytes": 728955
+      },
+      {
+        "note": "Ds",
+        "quality": "neutral",
+        "file": "Ds.m4a",
+        "durationSec": 41.75,
+        "sizeBytes": 846818
+      },
+      {
+        "note": "E",
+        "quality": "neutral",
+        "file": "E.m4a",
+        "durationSec": 44.75,
+        "sizeBytes": 904871
+      },
+      {
+        "note": "F",
+        "quality": "neutral",
+        "file": "F.m4a",
+        "durationSec": 44.75,
+        "sizeBytes": 905380
+      },
+      {
+        "note": "Fs",
+        "quality": "neutral",
+        "file": "Fs.m4a",
+        "durationSec": 44.25,
+        "sizeBytes": 895216
+      },
+      {
+        "note": "G",
+        "quality": "neutral",
+        "file": "G.m4a",
+        "durationSec": 44.0,
+        "sizeBytes": 890686
+      },
+      {
+        "note": "Gs",
+        "quality": "neutral",
+        "file": "Gs.m4a",
+        "durationSec": 41.75,
+        "sizeBytes": 844812
+      },
+      {
+        "note": "A",
+        "quality": "neutral",
+        "file": "A.m4a",
+        "durationSec": 46.0,
+        "sizeBytes": 931961
+      },
+      {
+        "note": "As",
+        "quality": "neutral",
+        "file": "As.m4a",
+        "durationSec": 38.0,
+        "sizeBytes": 769799
+      },
+      {
+        "note": "B",
+        "quality": "neutral",
+        "file": "B.m4a",
+        "durationSec": 42.75,
+        "sizeBytes": 865336
+      }
+    ]
+  },
+  "nebula-pad": {
+    "name": "Nebula PAD",
+    "tracks": [
+      {
+        "note": "C",
+        "quality": "neutral",
+        "file": "C.m4a",
+        "durationSec": 36.75,
+        "sizeBytes": 742680
+      },
+      {
+        "note": "Cs",
+        "quality": "neutral",
+        "file": "Cs.m4a",
+        "durationSec": 37.75,
+        "sizeBytes": 762635
+      },
+      {
+        "note": "D",
+        "quality": "neutral",
+        "file": "D.m4a",
+        "durationSec": 38.75,
+        "sizeBytes": 783041
+      },
+      {
+        "note": "Ds",
+        "quality": "neutral",
+        "file": "Ds.m4a",
+        "durationSec": 41.0,
+        "sizeBytes": 828842
+      },
+      {
+        "note": "E",
+        "quality": "neutral",
+        "file": "E.m4a",
+        "durationSec": 37.5,
+        "sizeBytes": 757703
+      },
+      {
+        "note": "F",
+        "quality": "neutral",
+        "file": "F.m4a",
+        "durationSec": 38.5,
+        "sizeBytes": 777822
+      },
+      {
+        "note": "Fs",
+        "quality": "neutral",
+        "file": "Fs.m4a",
+        "durationSec": 43.5,
+        "sizeBytes": 879060
+      },
+      {
+        "note": "G",
+        "quality": "neutral",
+        "file": "G.m4a",
+        "durationSec": 37.0,
+        "sizeBytes": 747768
+      },
+      {
+        "note": "Gs",
+        "quality": "neutral",
+        "file": "Gs.m4a",
+        "durationSec": 42.75,
+        "sizeBytes": 864667
+      },
+      {
+        "note": "A",
+        "quality": "neutral",
+        "file": "A.m4a",
+        "durationSec": 41.25,
+        "sizeBytes": 833757
+      },
+      {
+        "note": "As",
+        "quality": "neutral",
+        "file": "As.m4a",
+        "durationSec": 43.5,
+        "sizeBytes": 879197
+      },
+      {
+        "note": "B",
+        "quality": "neutral",
+        "file": "B.m4a",
+        "durationSec": 46.0,
+        "sizeBytes": 930649
+      }
+    ]
+  },
+  "worship-pads": {
+    "name": "Worship Pads",
+    "tracks": [
+      {
+        "note": "C",
+        "quality": "major",
+        "file": "C_major.m4a",
+        "durationSec": 36.0,
+        "sizeBytes": 728401
+      },
+      {
+        "note": "C",
+        "quality": "minor",
+        "file": "C_minor.m4a",
+        "durationSec": 40.25,
+        "sizeBytes": 814277
+      },
+      {
+        "note": "Cs",
+        "quality": "major",
+        "file": "Cs_major.m4a",
+        "durationSec": 45.75,
+        "sizeBytes": 926467
+      },
+      {
+        "note": "Cs",
+        "quality": "minor",
+        "file": "Cs_minor.m4a",
+        "durationSec": 46.0,
+        "sizeBytes": 931055
+      },
+      {
+        "note": "D",
+        "quality": "major",
+        "file": "D_major.m4a",
+        "durationSec": 43.5,
+        "sizeBytes": 881594
+      },
+      {
+        "note": "D",
+        "quality": "minor",
+        "file": "D_minor.m4a",
+        "durationSec": 44.75,
+        "sizeBytes": 906555
+      },
+      {
+        "note": "Ds",
+        "quality": "major",
+        "file": "Ds_major.m4a",
+        "durationSec": 39.75,
+        "sizeBytes": 804128
+      },
+      {
+        "note": "Ds",
+        "quality": "minor",
+        "file": "Ds_minor.m4a",
+        "durationSec": 45.0,
+        "sizeBytes": 911909
+      },
+      {
+        "note": "E",
+        "quality": "major",
+        "file": "E_major.m4a",
+        "durationSec": 46.0,
+        "sizeBytes": 932152
+      },
+      {
+        "note": "E",
+        "quality": "minor",
+        "file": "E_minor.m4a",
+        "durationSec": 42.0,
+        "sizeBytes": 850305
+      },
+      {
+        "note": "F",
+        "quality": "major",
+        "file": "F_major.m4a",
+        "durationSec": 44.5,
+        "sizeBytes": 900473
+      },
+      {
+        "note": "F",
+        "quality": "minor",
+        "file": "F_minor.m4a",
+        "durationSec": 39.0,
+        "sizeBytes": 790543
+      },
+      {
+        "note": "Fs",
+        "quality": "major",
+        "file": "Fs_major.m4a",
+        "durationSec": 36.75,
+        "sizeBytes": 743005
+      },
+      {
+        "note": "Fs",
+        "quality": "minor",
+        "file": "Fs_minor.m4a",
+        "durationSec": 38.75,
+        "sizeBytes": 784147
+      },
+      {
+        "note": "G",
+        "quality": "major",
+        "file": "G_major.m4a",
+        "durationSec": 38.0,
+        "sizeBytes": 769063
+      },
+      {
+        "note": "G",
+        "quality": "minor",
+        "file": "G_minor.m4a",
+        "durationSec": 45.75,
+        "sizeBytes": 926286
+      },
+      {
+        "note": "Gs",
+        "quality": "major",
+        "file": "Gs_major.m4a",
+        "durationSec": 36.75,
+        "sizeBytes": 743614
+      },
+      {
+        "note": "Gs",
+        "quality": "minor",
+        "file": "Gs_minor.m4a",
+        "durationSec": 44.25,
+        "sizeBytes": 895936
+      },
+      {
+        "note": "A",
+        "quality": "major",
+        "file": "A_major.m4a",
+        "durationSec": 41.0,
+        "sizeBytes": 829434
+      },
+      {
+        "note": "A",
+        "quality": "minor",
+        "file": "A_minor.m4a",
+        "durationSec": 44.0,
+        "sizeBytes": 889141
+      },
+      {
+        "note": "As",
+        "quality": "major",
+        "file": "As_major.m4a",
+        "durationSec": 36.75,
+        "sizeBytes": 744069
+      },
+      {
+        "note": "As",
+        "quality": "minor",
+        "file": "As_minor.m4a",
+        "durationSec": 41.25,
+        "sizeBytes": 835580
+      },
+      {
+        "note": "B",
+        "quality": "major",
+        "file": "B_major.m4a",
+        "durationSec": 46.0,
+        "sizeBytes": 931624
+      },
+      {
+        "note": "B",
+        "quality": "minor",
+        "file": "B_minor.m4a",
+        "durationSec": 36.0,
+        "sizeBytes": 728734
+      }
+    ]
+  }
+}

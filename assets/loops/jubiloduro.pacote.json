@@ -1,0 +1,824 @@
+{
+  "format": "musicas-e-pads-loop-package",
+  "version": 1,
+  "exportedAt": "2026-12-13T16:00:05.640Z",
+  "name": "JubiloDuro",
+  "description": "Importado do pack NuevoWorshipLatino (WorshipLatino_SX600.ppf, Yamaha .ppf) — ritmo JubiloDuro extraído, só bateria e percussão.",
+  "repeatsRule": "multiply",
+  "neutral": true,
+  "sections": [
+    {
+      "role": "intro",
+      "repeats": 1,
+      "part": {
+        "name": "JubiloDuro — Intro A",
+        "type": "intro",
+        "bars": 1,
+        "stepsPerBar": 16,
+        "totalSteps": 16,
+        "bpmPreview": 68,
+        "events": [
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 0,
+            "velocity": 115
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 100
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 8,
+            "velocity": 100
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 12,
+            "velocity": 100
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "a",
+      "repeats": 1,
+      "part": {
+        "name": "JubiloDuro — Main A",
+        "type": "a",
+        "bars": 2,
+        "stepsPerBar": 16,
+        "totalSteps": 32,
+        "bpmPreview": 68,
+        "events": [
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 0,
+            "velocity": 65
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 0,
+            "velocity": 81
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 4,
+            "velocity": 90
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 4,
+            "velocity": 68
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 85
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 8,
+            "velocity": 75
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 12,
+            "velocity": 104
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 12,
+            "velocity": 56
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 12,
+            "velocity": 90
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 15,
+            "velocity": 34
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 15,
+            "velocity": 58
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 16,
+            "velocity": 56
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 16,
+            "velocity": 82
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 20,
+            "velocity": 111
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 20,
+            "velocity": 67
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 20,
+            "velocity": 85
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 24,
+            "velocity": 69
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 28,
+            "velocity": 114
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 28,
+            "velocity": 47
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 28,
+            "velocity": 98
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 30,
+            "velocity": 69
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 31,
+            "velocity": 55
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "fill",
+      "repeats": 1,
+      "part": {
+        "name": "JubiloDuro — Fill In AA",
+        "type": "fill",
+        "bars": 1,
+        "stepsPerBar": 16,
+        "totalSteps": 16,
+        "bpmPreview": 68,
+        "events": [
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 0,
+            "velocity": 56
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 0,
+            "velocity": 82
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 4,
+            "velocity": 111
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 4,
+            "velocity": 67
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 85
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 7,
+            "velocity": 80
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 8,
+            "velocity": 69
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 9,
+            "velocity": 97
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 11,
+            "velocity": 104
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 12,
+            "velocity": 114
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 12,
+            "velocity": 47
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 12,
+            "velocity": 112
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 12,
+            "velocity": 98
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 14,
+            "velocity": 69
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 14,
+            "velocity": 87
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 15,
+            "velocity": 55
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 15,
+            "velocity": 70
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "b",
+      "repeats": 1,
+      "part": {
+        "name": "JubiloDuro — Main B",
+        "type": "b",
+        "bars": 2,
+        "stepsPerBar": 16,
+        "totalSteps": 32,
+        "bpmPreview": 68,
+        "events": [
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 0,
+            "velocity": 41
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 0,
+            "velocity": 43
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 0,
+            "velocity": 124
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 0,
+            "velocity": 96
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 2,
+            "velocity": 31
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 2,
+            "velocity": 62
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 3,
+            "velocity": 36
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 3,
+            "velocity": 59
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 3,
+            "velocity": 127
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 4,
+            "velocity": 54
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 75
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 6,
+            "velocity": 30
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 6,
+            "velocity": 49
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 7,
+            "velocity": 41
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 7,
+            "velocity": 115
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 8,
+            "velocity": 42
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 8,
+            "velocity": 124
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 8,
+            "velocity": 75
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 10,
+            "velocity": 33
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 10,
+            "velocity": 67
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 11,
+            "velocity": 42
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 11,
+            "velocity": 46
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 12,
+            "velocity": 127
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 12,
+            "velocity": 49
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 12,
+            "velocity": 57
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 12,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 12,
+            "velocity": 76
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 14,
+            "velocity": 48
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 14,
+            "velocity": 38
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 15,
+            "velocity": 40
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 15,
+            "velocity": 45
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 16,
+            "velocity": 50
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 16,
+            "velocity": 53
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 16,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 16,
+            "velocity": 67
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 18,
+            "velocity": 33
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 18,
+            "velocity": 46
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 19,
+            "velocity": 41
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 19,
+            "velocity": 47
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 19,
+            "velocity": 127
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 20,
+            "velocity": 51
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 20,
+            "velocity": 68
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 22,
+            "velocity": 34
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 22,
+            "velocity": 39
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 23,
+            "velocity": 46
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 23,
+            "velocity": 87
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 24,
+            "velocity": 49
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 24,
+            "velocity": 124
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 24,
+            "velocity": 69
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 25,
+            "velocity": 34
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 26,
+            "velocity": 31
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 26,
+            "velocity": 35
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 26,
+            "velocity": 64
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 27,
+            "velocity": 44
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 27,
+            "velocity": 36
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 27,
+            "velocity": 58
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 28,
+            "velocity": 127
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 28,
+            "velocity": 49
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 28,
+            "velocity": 49
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 28,
+            "velocity": 124
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 28,
+            "velocity": 63
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 29,
+            "velocity": 58
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 30,
+            "velocity": 54
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 30,
+            "velocity": 73
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 31,
+            "velocity": 45
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 31,
+            "velocity": 42
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "ending",
+      "repeats": 1,
+      "part": {
+        "name": "JubiloDuro — Ending A",
+        "type": "ending",
+        "bars": 2,
+        "stepsPerBar": 16,
+        "totalSteps": 32,
+        "bpmPreview": 68,
+        "events": [
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 0,
+            "velocity": 101
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 0,
+            "velocity": 107
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 0,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 0,
+            "velocity": 118
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 0,
+            "velocity": 127
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 3,
+            "velocity": 26
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 4,
+            "velocity": 49
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 5,
+            "velocity": 55
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 6,
+            "velocity": 60
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 7,
+            "velocity": 68
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 8,
+            "velocity": 71
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 15,
+            "velocity": 58
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 16,
+            "velocity": 52
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 16,
+            "velocity": 87
+          }
+        ],
+        "chordTracks": []
+      }
+    }
+  ]
+}

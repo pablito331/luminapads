@@ -1,0 +1,1448 @@
+{
+  "format": "musicas-e-pads-loop-package",
+  "version": 1,
+  "exportedAt": "2026-12-13T16:00:05.635Z",
+  "name": "AlabanzaVida",
+  "description": "Importado do pack NuevoWorshipLatino (WorshipLatino_SX600.ppf, Yamaha .ppf) — ritmo AlabanzaVida extraído, só bateria e percussão.",
+  "repeatsRule": "multiply",
+  "neutral": true,
+  "sections": [
+    {
+      "role": "intro",
+      "repeats": 1,
+      "part": {
+        "name": "AlabanzaVida — Intro A",
+        "type": "intro",
+        "bars": 1,
+        "stepsPerBar": 16,
+        "totalSteps": 16,
+        "bpmPreview": 134,
+        "events": [
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 0,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 8,
+            "velocity": 127
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 12,
+            "velocity": 127
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "a",
+      "repeats": 1,
+      "part": {
+        "name": "AlabanzaVida — Main A",
+        "type": "a",
+        "bars": 4,
+        "stepsPerBar": 16,
+        "totalSteps": 64,
+        "bpmPreview": 134,
+        "events": [
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 0,
+            "velocity": 79
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 0,
+            "velocity": 76
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 0,
+            "velocity": 127
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 3,
+            "velocity": 53
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 4,
+            "velocity": 79
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 4,
+            "velocity": 127
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 5,
+            "velocity": 45
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 6,
+            "velocity": 70
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 6,
+            "velocity": 65
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 8,
+            "velocity": 79
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 8,
+            "velocity": 63
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 8,
+            "velocity": 127
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 9,
+            "velocity": 62
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 11,
+            "velocity": 37
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 12,
+            "velocity": 79
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 12,
+            "velocity": 127
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 14,
+            "velocity": 62
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 14,
+            "velocity": 50
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 15,
+            "velocity": 44
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 16,
+            "velocity": 79
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 16,
+            "velocity": 79
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 16,
+            "velocity": 127
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 19,
+            "velocity": 49
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 20,
+            "velocity": 79
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 20,
+            "velocity": 127
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 21,
+            "velocity": 40
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 22,
+            "velocity": 50
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 22,
+            "velocity": 34
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 24,
+            "velocity": 79
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 24,
+            "velocity": 83
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 24,
+            "velocity": 127
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 25,
+            "velocity": 49
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 27,
+            "velocity": 37
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 28,
+            "velocity": 79
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 28,
+            "velocity": 127
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 30,
+            "velocity": 69
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 30,
+            "velocity": 45
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 31,
+            "velocity": 61
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 32,
+            "velocity": 79
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 32,
+            "velocity": 76
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 32,
+            "velocity": 127
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 35,
+            "velocity": 53
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 36,
+            "velocity": 79
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 36,
+            "velocity": 127
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 37,
+            "velocity": 45
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 38,
+            "velocity": 70
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 38,
+            "velocity": 65
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 40,
+            "velocity": 79
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 40,
+            "velocity": 63
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 40,
+            "velocity": 127
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 41,
+            "velocity": 62
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 43,
+            "velocity": 37
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 44,
+            "velocity": 79
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 44,
+            "velocity": 127
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 46,
+            "velocity": 62
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 46,
+            "velocity": 50
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 47,
+            "velocity": 44
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 48,
+            "velocity": 79
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 48,
+            "velocity": 79
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 48,
+            "velocity": 127
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 51,
+            "velocity": 49
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 52,
+            "velocity": 79
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 52,
+            "velocity": 127
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 53,
+            "velocity": 40
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 54,
+            "velocity": 50
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 54,
+            "velocity": 34
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 56,
+            "velocity": 79
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 56,
+            "velocity": 83
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 56,
+            "velocity": 127
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 57,
+            "velocity": 49
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 59,
+            "velocity": 37
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 60,
+            "velocity": 79
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 60,
+            "velocity": 127
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 62,
+            "velocity": 69
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 62,
+            "velocity": 45
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 63,
+            "velocity": 61
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "fill",
+      "repeats": 1,
+      "part": {
+        "name": "AlabanzaVida — Fill In AA",
+        "type": "fill",
+        "bars": 1,
+        "stepsPerBar": 16,
+        "totalSteps": 16,
+        "bpmPreview": 134,
+        "events": [
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 0,
+            "velocity": 79
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 0,
+            "velocity": 79
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 0,
+            "velocity": 127
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 3,
+            "velocity": 49
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 3,
+            "velocity": 100
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 4,
+            "velocity": 79
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 4,
+            "velocity": 127
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 4,
+            "velocity": 104
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 5,
+            "velocity": 40
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 6,
+            "velocity": 50
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 6,
+            "velocity": 34
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 6,
+            "velocity": 102
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 8,
+            "velocity": 79
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 8,
+            "velocity": 83
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 8,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat-open",
+            "midiNote": 46,
+            "step": 8,
+            "velocity": 107
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 9,
+            "velocity": 49
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 9,
+            "velocity": 76
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 11,
+            "velocity": 37
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 12,
+            "velocity": 79
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 12,
+            "velocity": 127
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 12,
+            "velocity": 127
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 14,
+            "velocity": 69
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 14,
+            "velocity": 45
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 14,
+            "velocity": 58
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 15,
+            "velocity": 61
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 15,
+            "velocity": 79
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 15,
+            "velocity": 127
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "b",
+      "repeats": 1,
+      "part": {
+        "name": "AlabanzaVida — Main B",
+        "type": "b",
+        "bars": 4,
+        "stepsPerBar": 16,
+        "totalSteps": 64,
+        "bpmPreview": 134,
+        "events": [
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 0,
+            "velocity": 86
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 0,
+            "velocity": 114
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 0,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 0,
+            "velocity": 70
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 2,
+            "velocity": 59
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 3,
+            "velocity": 51
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 3,
+            "velocity": 127
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 4,
+            "velocity": 127
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 4,
+            "velocity": 111
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 4,
+            "velocity": 127
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 4,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 68
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 6,
+            "velocity": 61
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 8,
+            "velocity": 72
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 8,
+            "velocity": 104
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 8,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 8,
+            "velocity": 72
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 9,
+            "velocity": 108
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 10,
+            "velocity": 62
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 12,
+            "velocity": 86
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 12,
+            "velocity": 104
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 12,
+            "velocity": 127
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 12,
+            "velocity": 124
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 12,
+            "velocity": 73
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 14,
+            "velocity": 83
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 14,
+            "velocity": 58
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 15,
+            "velocity": 69
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 16,
+            "velocity": 92
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 16,
+            "velocity": 107
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 16,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 16,
+            "velocity": 75
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 18,
+            "velocity": 59
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 19,
+            "velocity": 118
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 20,
+            "velocity": 127
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 20,
+            "velocity": 104
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 20,
+            "velocity": 127
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 20,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 20,
+            "velocity": 73
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 22,
+            "velocity": 61
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 24,
+            "velocity": 51
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 24,
+            "velocity": 111
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 24,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 24,
+            "velocity": 80
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 25,
+            "velocity": 102
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 26,
+            "velocity": 57
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 27,
+            "velocity": 46
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 28,
+            "velocity": 68
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 28,
+            "velocity": 93
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 28,
+            "velocity": 127
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 28,
+            "velocity": 110
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 28,
+            "velocity": 71
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 30,
+            "velocity": 54
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 30,
+            "velocity": 50
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 31,
+            "velocity": 56
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 32,
+            "velocity": 79
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 32,
+            "velocity": 107
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 32,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 32,
+            "velocity": 75
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 34,
+            "velocity": 66
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 35,
+            "velocity": 124
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 36,
+            "velocity": 127
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 36,
+            "velocity": 98
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 36,
+            "velocity": 127
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 36,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 36,
+            "velocity": 73
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 38,
+            "velocity": 68
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 40,
+            "velocity": 63
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 40,
+            "velocity": 101
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 40,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 40,
+            "velocity": 71
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 41,
+            "velocity": 108
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 42,
+            "velocity": 61
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 44,
+            "velocity": 64
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 44,
+            "velocity": 98
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 44,
+            "velocity": 127
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 44,
+            "velocity": 110
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 44,
+            "velocity": 71
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 46,
+            "velocity": 47
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 46,
+            "velocity": 65
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 47,
+            "velocity": 59
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 48,
+            "velocity": 70
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 48,
+            "velocity": 101
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 48,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 48,
+            "velocity": 67
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 50,
+            "velocity": 59
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 51,
+            "velocity": 118
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 52,
+            "velocity": 127
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 52,
+            "velocity": 101
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 52,
+            "velocity": 127
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 52,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 52,
+            "velocity": 70
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 54,
+            "velocity": 61
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 56,
+            "velocity": 65
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 56,
+            "velocity": 96
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 56,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 56,
+            "velocity": 69
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 57,
+            "velocity": 108
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 58,
+            "velocity": 59
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 59,
+            "velocity": 67
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 60,
+            "velocity": 70
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 60,
+            "velocity": 88
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 60,
+            "velocity": 127
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 60,
+            "velocity": 112
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 60,
+            "velocity": 75
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 62,
+            "velocity": 80
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 62,
+            "velocity": 78
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 62,
+            "velocity": 110
+          },
+          {
+            "piece": "ride",
+            "midiNote": 51,
+            "step": 63,
+            "velocity": 66
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "ending",
+      "repeats": 1,
+      "part": {
+        "name": "AlabanzaVida — Ending A",
+        "type": "ending",
+        "bars": 2,
+        "stepsPerBar": 16,
+        "totalSteps": 32,
+        "bpmPreview": 134,
+        "events": [
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 0,
+            "velocity": 127
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 0,
+            "velocity": 127
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 6,
+            "velocity": 13
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 7,
+            "velocity": 19
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 8,
+            "velocity": 27
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 9,
+            "velocity": 31
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 10,
+            "velocity": 33
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 22,
+            "velocity": 97
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 23,
+            "velocity": 97
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 24,
+            "velocity": 112
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 24,
+            "velocity": 54
+          }
+        ],
+        "chordTracks": []
+      }
+    }
+  ]
+}

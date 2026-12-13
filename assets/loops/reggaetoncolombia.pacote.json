@@ -1,0 +1,1064 @@
+{
+  "format": "musicas-e-pads-loop-package",
+  "version": 1,
+  "exportedAt": "2026-12-13T16:00:05.642Z",
+  "name": "ReggaetonColombia",
+  "description": "Importado do pack NuevoWorshipLatino (WorshipLatino_SX600.ppf, Yamaha .ppf) — ritmo ReggaetonColombia extraído, só bateria e percussão.",
+  "repeatsRule": "multiply",
+  "neutral": true,
+  "sections": [
+    {
+      "role": "intro",
+      "repeats": 1,
+      "part": {
+        "name": "ReggaetonColombia — Intro A",
+        "type": "intro",
+        "bars": 1,
+        "stepsPerBar": 16,
+        "totalSteps": 16,
+        "bpmPreview": 95,
+        "events": [
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 0,
+            "velocity": 75
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 0,
+            "velocity": 127
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 3,
+            "velocity": 39
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 4,
+            "velocity": 92
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 4,
+            "velocity": 127
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 8,
+            "velocity": 68
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 8,
+            "velocity": 127
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 11,
+            "velocity": 60
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 12,
+            "velocity": 87
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 12,
+            "velocity": 127
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 14,
+            "velocity": 51
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 15,
+            "velocity": 83
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "a",
+      "repeats": 1,
+      "part": {
+        "name": "ReggaetonColombia — Main A",
+        "type": "a",
+        "bars": 2,
+        "stepsPerBar": 16,
+        "totalSteps": 32,
+        "bpmPreview": 95,
+        "events": [
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 0,
+            "velocity": 64
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 1,
+            "velocity": 66
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 2,
+            "velocity": 33
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 3,
+            "velocity": 56
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 3,
+            "velocity": 48
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 4,
+            "velocity": 114
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 56
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 6,
+            "velocity": 42
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 7,
+            "velocity": 56
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 7,
+            "velocity": 52
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 8,
+            "velocity": 45
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 9,
+            "velocity": 48
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 10,
+            "velocity": 37
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 11,
+            "velocity": 62
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 11,
+            "velocity": 45
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 12,
+            "velocity": 114
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 12,
+            "velocity": 64
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 12,
+            "velocity": 122
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 14,
+            "velocity": 39
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 15,
+            "velocity": 61
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 15,
+            "velocity": 55
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 16,
+            "velocity": 50
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 17,
+            "velocity": 50
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 18,
+            "velocity": 38
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 19,
+            "velocity": 62
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 19,
+            "velocity": 55
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 20,
+            "velocity": 114
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 20,
+            "velocity": 62
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 22,
+            "velocity": 41
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 23,
+            "velocity": 47
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 23,
+            "velocity": 44
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 24,
+            "velocity": 54
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 25,
+            "velocity": 44
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 26,
+            "velocity": 37
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 27,
+            "velocity": 61
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 27,
+            "velocity": 50
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 28,
+            "velocity": 114
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 28,
+            "velocity": 58
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 28,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 30,
+            "velocity": 44
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 31,
+            "velocity": 48
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 31,
+            "velocity": 51
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "fill",
+      "repeats": 1,
+      "part": {
+        "name": "ReggaetonColombia — Fill In AA",
+        "type": "fill",
+        "bars": 1,
+        "stepsPerBar": 16,
+        "totalSteps": 16,
+        "bpmPreview": 95,
+        "events": [
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 0,
+            "velocity": 50
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 1,
+            "velocity": 50
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 2,
+            "velocity": 38
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 3,
+            "velocity": 62
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 3,
+            "velocity": 55
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 4,
+            "velocity": 114
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 62
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 6,
+            "velocity": 41
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 7,
+            "velocity": 47
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 7,
+            "velocity": 44
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 8,
+            "velocity": 54
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 9,
+            "velocity": 44
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 9,
+            "velocity": 106
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 10,
+            "velocity": 37
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 11,
+            "velocity": 61
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 11,
+            "velocity": 93
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 11,
+            "velocity": 50
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 11,
+            "velocity": 90
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 12,
+            "velocity": 54
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 12,
+            "velocity": 114
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 12,
+            "velocity": 118
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 12,
+            "velocity": 58
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 12,
+            "velocity": 127
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 13,
+            "velocity": 77
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 13,
+            "velocity": 55
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 14,
+            "velocity": 98
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 14,
+            "velocity": 112
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 14,
+            "velocity": 44
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 15,
+            "velocity": 48
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 15,
+            "velocity": 51
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 15,
+            "velocity": 127
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "b",
+      "repeats": 1,
+      "part": {
+        "name": "ReggaetonColombia — Main B",
+        "type": "b",
+        "bars": 2,
+        "stepsPerBar": 16,
+        "totalSteps": 32,
+        "bpmPreview": 95,
+        "events": [
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 0,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 0,
+            "velocity": 105
+          },
+          {
+            "piece": "clap",
+            "midiNote": 39,
+            "step": 1,
+            "velocity": 55
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 1,
+            "velocity": 51
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 1,
+            "velocity": 34
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 2,
+            "velocity": 27
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 3,
+            "velocity": 81
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 3,
+            "velocity": 91
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 3,
+            "velocity": 68
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 4,
+            "velocity": 92
+          },
+          {
+            "piece": "clap",
+            "midiNote": 39,
+            "step": 5,
+            "velocity": 52
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 5,
+            "velocity": 53
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 5,
+            "velocity": 35
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 6,
+            "velocity": 91
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 6,
+            "velocity": 42
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 7,
+            "velocity": 98
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 7,
+            "velocity": 76
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 8,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 8,
+            "velocity": 105
+          },
+          {
+            "piece": "clap",
+            "midiNote": 39,
+            "step": 9,
+            "velocity": 56
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 9,
+            "velocity": 59
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 9,
+            "velocity": 40
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 10,
+            "velocity": 42
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 11,
+            "velocity": 96
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 11,
+            "velocity": 91
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 11,
+            "velocity": 79
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 12,
+            "velocity": 105
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 12,
+            "velocity": 111
+          },
+          {
+            "piece": "clap",
+            "midiNote": 39,
+            "step": 13,
+            "velocity": 51
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 13,
+            "velocity": 43
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 13,
+            "velocity": 37
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 14,
+            "velocity": 91
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 14,
+            "velocity": 40
+          },
+          {
+            "piece": "clap",
+            "midiNote": 39,
+            "step": 15,
+            "velocity": 30
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 15,
+            "velocity": 96
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 15,
+            "velocity": 59
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 16,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 16,
+            "velocity": 89
+          },
+          {
+            "piece": "clap",
+            "midiNote": 39,
+            "step": 17,
+            "velocity": 54
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 17,
+            "velocity": 43
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 17,
+            "velocity": 43
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 18,
+            "velocity": 38
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 19,
+            "velocity": 98
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 19,
+            "velocity": 91
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 19,
+            "velocity": 59
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 20,
+            "velocity": 105
+          },
+          {
+            "piece": "clap",
+            "midiNote": 39,
+            "step": 21,
+            "velocity": 48
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 21,
+            "velocity": 61
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 21,
+            "velocity": 45
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 22,
+            "velocity": 91
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 22,
+            "velocity": 40
+          },
+          {
+            "piece": "clap",
+            "midiNote": 39,
+            "step": 23,
+            "velocity": 32
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 23,
+            "velocity": 90
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 23,
+            "velocity": 56
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 24,
+            "velocity": 127
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 24,
+            "velocity": 105
+          },
+          {
+            "piece": "clap",
+            "midiNote": 39,
+            "step": 25,
+            "velocity": 70
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 25,
+            "velocity": 57
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 25,
+            "velocity": 44
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 26,
+            "velocity": 28
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 27,
+            "velocity": 90
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 27,
+            "velocity": 91
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 27,
+            "velocity": 56
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 28,
+            "velocity": 105
+          },
+          {
+            "piece": "pandeiro",
+            "midiNote": 54,
+            "step": 28,
+            "velocity": 107
+          },
+          {
+            "piece": "clap",
+            "midiNote": 39,
+            "step": 29,
+            "velocity": 57
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 29,
+            "velocity": 67
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 29,
+            "velocity": 51
+          },
+          {
+            "piece": "snare",
+            "midiNote": 38,
+            "step": 30,
+            "velocity": 91
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 30,
+            "velocity": 46
+          },
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 31,
+            "velocity": 72
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 31,
+            "velocity": 56
+          }
+        ],
+        "chordTracks": []
+      }
+    },
+    {
+      "role": "ending",
+      "repeats": 1,
+      "part": {
+        "name": "ReggaetonColombia — Ending A",
+        "type": "ending",
+        "bars": 1,
+        "stepsPerBar": 16,
+        "totalSteps": 16,
+        "bpmPreview": 95,
+        "events": [
+          {
+            "piece": "shaker",
+            "midiNote": 70,
+            "step": 0,
+            "velocity": 47
+          },
+          {
+            "piece": "kick",
+            "midiNote": 36,
+            "step": 0,
+            "velocity": 127
+          },
+          {
+            "piece": "tom-high",
+            "midiNote": 50,
+            "step": 0,
+            "velocity": 127
+          },
+          {
+            "piece": "tom-low",
+            "midiNote": 45,
+            "step": 0,
+            "velocity": 110
+          },
+          {
+            "piece": "hihat",
+            "midiNote": 42,
+            "step": 0,
+            "velocity": 105
+          },
+          {
+            "piece": "crash",
+            "midiNote": 49,
+            "step": 0,
+            "velocity": 127
+          }
+        ],
+        "chordTracks": []
+      }
+    }
+  ]
+}
