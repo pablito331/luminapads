@@ -1,4 +1,11 @@
-import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
+import {
+  createAudioPlayer,
+  setAudioModeAsync,
+  type AudioPlayer,
+  type AudioSource,
+  type AudioStatus,
+} from 'expo-audio';
+import { Platform } from 'react-native';
 import { formatNoteLabel, resolveTrackFromKit } from '../constants/notes';
 import type {
   EnvelopeSettings,
@@ -13,9 +20,13 @@ import type {
 interface ActiveLayerSlot {
   layerId: LayerConfig['id'];
   kitId: string;
+  source: AudioSource;
+  layer: LayerConfig;
+  durationSec: number;
   player: AudioPlayer;
   currentVolume: number;
   targetVolume: number;
+  seamCrossfadePending: boolean;
 }
 
 interface RampTask {
@@ -36,8 +47,13 @@ export interface EngineSnapshot {
   activeQuality: KeyQuality;
 }
 
+const PAD_LOOP_CROSSFADE_MS = 800;
+const PAD_LOOP_CROSSFADE_LEAD_MS = 900;
+
 export class PadEngine {
   private activeSlots = new Map<LayerConfig['id'], ActiveLayerSlot>();
+  private statusSubscriptions = new Map<AudioPlayer, { remove: () => void }>();
+  private recoveryTimers = new Map<AudioPlayer, ReturnType<typeof setTimeout>>();
   private ramps: RampTask[] = [];
   private tickHandle: ReturnType<typeof setInterval> | null = null;
   private lastTickMs = 0;
@@ -77,6 +93,11 @@ export class PadEngine {
   }
 
   public async configureAudioMode(mixWithOthers: boolean): Promise<void> {
+    if (Platform.OS === 'web') {
+      this.audioModeReady = true;
+      return;
+    }
+
     try {
       await setAudioModeAsync({
         playsInSilentMode: true,
@@ -146,6 +167,8 @@ export class PadEngine {
         continue;
       }
 
+      existingSlot.layer = layer;
+
       // Same kit: update playback rate if octave/detune changed
       if (prev && (prev.octave !== layer.octave || prev.detuneCents !== layer.detuneCents)) {
         this.applyPitchRate(existingSlot.player, layer);
@@ -173,7 +196,11 @@ export class PadEngine {
 
   public async playKey(note: NoteId, quality: KeyQuality): Promise<void> {
     if (!this.audioModeReady) {
-      await this.configureAudioMode(this.envelope.mixWithOthers);
+      if (Platform.OS === 'web') {
+        this.audioModeReady = true;
+      } else {
+        await this.configureAudioMode(this.envelope.mixWithOthers);
+      }
     }
 
     const isAlreadyPlaying = this.phase !== 'stopped' && this.activeSlots.size > 0;
@@ -270,23 +297,28 @@ export class PadEngine {
 
     try {
       const player = createAudioPlayer(resolved.track.asset, {
-        updateInterval: 500,
+        updateInterval: 100,
         keepAudioSessionActive: true,
         preferredForwardBufferDuration: 15,
       });
       player.loop = true;
       player.volume = 0;
       this.applyPitchRate(player, layer);
-      player.play();
 
       const slot: ActiveLayerSlot = {
         layerId: layer.id,
         kitId: kit.id,
+        source: resolved.track.asset,
+        layer,
+        durationSec: resolved.track.durationSec,
         player,
         currentVolume: 0,
         targetVolume: targetVol,
+        seamCrossfadePending: false,
       };
       this.activeSlots.set(layer.id, slot);
+      this.watchPlayer(slot, player);
+      player.play();
 
       this.scheduleRamp({
         player,
@@ -316,6 +348,100 @@ export class PadEngine {
     } catch {
       // Ignore if platform temporarily rejects rate before load completes
     }
+  }
+
+  private watchPlayer(slot: ActiveLayerSlot, player: AudioPlayer): void {
+    const subscription = player.addListener('playbackStatusUpdate', (status) => {
+      if (this.activeSlots.get(slot.layerId)?.player !== player) return;
+
+      if (status.playing) {
+        const pendingRecovery = this.recoveryTimers.get(player);
+        if (pendingRecovery) clearTimeout(pendingRecovery);
+        this.recoveryTimers.delete(player);
+        this.crossfadeLoopSeam(slot, player, status);
+        return;
+      }
+
+      if (status.isBuffering || !status.isLoaded || this.recoveryTimers.has(player)) return;
+
+      const recoveryTimer = setTimeout(() => {
+        this.recoveryTimers.delete(player);
+        const activeSlot = this.activeSlots.get(slot.layerId);
+        if (
+          activeSlot?.player === player &&
+          this.phase !== 'fading-out' &&
+          !player.playing
+        ) {
+          console.warn('[PadEngine] Active pad playback stopped unexpectedly; restarting.');
+          player.play();
+        }
+      }, 250);
+      this.recoveryTimers.set(player, recoveryTimer);
+    });
+    this.statusSubscriptions.set(player, subscription);
+  }
+
+  private crossfadeLoopSeam(
+    slot: ActiveLayerSlot,
+    player: AudioPlayer,
+    status: AudioStatus
+  ): void {
+    const durationSec = status.duration || player.duration || slot.durationSec;
+    const rate = Math.max(0.25, player.playbackRate);
+    const leadSec = (PAD_LOOP_CROSSFADE_LEAD_MS / 1000) * rate;
+    if (!Number.isFinite(durationSec) || durationSec <= leadSec * 2) return;
+
+    const remainingSec = durationSec - status.currentTime;
+    if (remainingSec > leadSec) {
+      slot.seamCrossfadePending = false;
+      return;
+    }
+    if (slot.seamCrossfadePending) return;
+
+    slot.seamCrossfadePending = true;
+    let nextPlayer: AudioPlayer;
+    try {
+      nextPlayer = createAudioPlayer(slot.source, {
+        updateInterval: 100,
+        keepAudioSessionActive: true,
+        preferredForwardBufferDuration: 15,
+      });
+      nextPlayer.loop = true;
+      nextPlayer.volume = 0;
+      this.applyPitchRate(nextPlayer, slot.layer);
+    } catch (error) {
+      console.warn('[PadEngine] Could not prepare the next pad loop for crossfade:', error);
+      return;
+    }
+
+    const previousPlayer = slot.player;
+    const previousVolume = slot.currentVolume;
+    slot.player = nextPlayer;
+    slot.currentVolume = 0;
+    slot.seamCrossfadePending = false;
+    this.watchPlayer(slot, nextPlayer);
+    nextPlayer.play();
+
+    this.scheduleRamp({
+      player: previousPlayer,
+      fromVol: previousVolume,
+      toVol: 0,
+      elapsedMs: 0,
+      durationMs: PAD_LOOP_CROSSFADE_MS,
+      curve: 'out',
+      removeOnDone: true,
+    });
+    this.scheduleRamp({
+      player: nextPlayer,
+      layerId: slot.layerId,
+      fromVol: 0,
+      toVol: slot.targetVolume,
+      elapsedMs: 0,
+      durationMs: PAD_LOOP_CROSSFADE_MS,
+      curve: 'in',
+      removeOnDone: false,
+    });
+    this.refreshLockScreenMetadata();
   }
 
   private syncActiveVolumes(rampMs: number): void {
@@ -444,6 +570,11 @@ export class PadEngine {
   }
 
   private disposePlayer(player: AudioPlayer): void {
+    const recoveryTimer = this.recoveryTimers.get(player);
+    if (recoveryTimer) clearTimeout(recoveryTimer);
+    this.recoveryTimers.delete(player);
+    this.statusSubscriptions.get(player)?.remove();
+    this.statusSubscriptions.delete(player);
     try {
       player.clearLockScreenControls();
     } catch {

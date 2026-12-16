@@ -7,25 +7,19 @@ import { THEME } from '../constants/theme';
 import { usePads } from '../context/PadsContext';
 import { DRUM_KIT_PACKAGES } from '../data/drumKitPackages';
 import { LOOP_PACKAGES } from '../data/loopPackages';
-import { DRUM_KITS } from '../data/presets';
 import { pickAudioClipItem, pickMidiLoopFile } from '../services/kitImporter';
-import type { ArrangerSectionId, GroovePatternId, TimeSignatureId } from '../types/audio';
+import type { ArrangerSectionId, TimeSignatureId } from '../types/audio';
 
 const TIME_SIGS: TimeSignatureId[] = ['4/4', '3/4', '6/8', '2/4'];
-
-const GROOVES: { id: GroovePatternId; title: string; desc: string; icon: keyof typeof Ionicons.glyphMap }[] = [
-  { id: 'worship-full', title: 'Worship Full', desc: 'Groove completo para congregacional', icon: 'flame-outline' },
-  { id: 'soft-cajon', title: 'Soft Cajón', desc: 'Bumbo suave, rim e shaker orgânico', icon: 'disc-outline' },
-  { id: 'ambient-tamb', title: 'Ambient Tamb', desc: 'Shaker + meia-lua atmosférica', icon: 'sparkles-outline' },
-  { id: 'shaker-pulse', title: 'Shaker Pulse', desc: 'Shaker contínuo com acento leve', icon: 'water-outline' },
-  { id: 'click-only', title: 'Click Puro', desc: 'Apenas metrônomo Woodblock limpo', icon: 'radio-button-on-outline' },
-];
 
 const MIDI_SECTIONS: { id: ArrangerSectionId; label: string }[] = [
   { id: 'intro', label: 'Intro' },
   { id: 'mainA', label: 'Main A' },
   { id: 'mainB', label: 'Main B' },
+  { id: 'mainC', label: 'Main C' },
+  { id: 'mainD', label: 'Main D' },
   { id: 'fill', label: 'Fill' },
+  { id: 'fill2', label: 'Fill 2' },
   { id: 'end', label: 'End' },
 ];
 
@@ -151,7 +145,8 @@ export const LoopsScreen: React.FC = () => {
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Kits de bateria (sons dos loops)</Text>
           <Text style={styles.cardHint}>
-            O kit escolhido fornece os sons para os pacotes de loop e padrões MIDI.
+            Kits externos usam suas próprias amostras; peças ausentes recebem a amostra mais próxima
+            disponível no kit. Sem kit selecionado, só o metrônomo toca.
           </Text>
           {[
             { id: null, name: 'Sons internos', quality: 'WAV padrão' },
@@ -186,7 +181,8 @@ export const LoopsScreen: React.FC = () => {
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Pacote de loop</Text>
           <Text style={styles.cardHint}>
-            Escolha um arranjo. INTRO, MAIN A, MAIN B, FILL e END usam o kit de bateria selecionado.
+            Os ritmos vêm destes pacotes e suas variações. Sem pacote selecionado, toca apenas o
+            metrônomo. Trocas durante a reprodução entram no próximo compasso.
           </Text>
           {[
             { id: null, name: 'Grooves internos', bpmPreview: null },
@@ -220,37 +216,11 @@ export const LoopsScreen: React.FC = () => {
           })}
         </View>
 
-        {/* Internal drum profile, used when a selected kit has no matching sample */}
-        <View style={styles.card}>
-          <Text style={styles.cardTitle}>Perfil de sons internos</Text>
-          {DRUM_KITS.map((dk) => {
-            const active = sequencer.drumKitId === dk.id;
-            return (
-              <TouchableOpacity
-                key={dk.id}
-                style={[styles.grooveRow, active && styles.grooveRowActive]}
-                onPress={() => updateSequencer({ drumKitId: dk.id })}
-              >
-                <Ionicons
-                  name="musical-note-outline"
-                  size={18}
-                  color={active ? THEME.primary : THEME.textMuted}
-                />
-                <View style={{ flex: 1 }}>
-                  <Text style={[styles.grooveTitle, active && { color: '#FFF' }]}>{dk.name}</Text>
-                  <Text style={styles.grooveDesc}>{dk.desc}</Text>
-                </View>
-                {active && <Ionicons name="checkmark-circle" size={20} color={THEME.primary} />}
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-
         {/* Custom MIDI Loop (.mid) Slots per Section */}
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Loops MIDI Personalizados (.mid)</Text>
           <Text style={styles.cardHint}>
-            Opcional: importe arquivos .mid de bateria para substituir o padrão interno de cada seção.
+            Opcional: importe arquivos .mid para substituir o padrão do pacote na seção correspondente.
           </Text>
           <View style={styles.midiGrid}>
             {MIDI_SECTIONS.map((sec) => {
@@ -364,38 +334,26 @@ export const LoopsScreen: React.FC = () => {
           )}
         </View>
 
-        {/* Built-in Groove Style */}
-        <View style={styles.card}>
-          <Text style={styles.cardTitle}>Estilo do Groove Interno</Text>
-          {GROOVES.map((g) => {
-            const active = loopSettings.groove === g.id;
-            return (
-              <TouchableOpacity
-                key={g.id}
-                style={[styles.grooveRow, active && styles.grooveRowActive]}
-                onPress={() => updateLoopSettings({ groove: g.id })}
-              >
-                <Ionicons
-                  name={g.icon}
-                  size={20}
-                  color={active ? THEME.primary : THEME.textMuted}
-                />
-                <View style={{ flex: 1 }}>
-                  <Text style={[styles.grooveTitle, active && { color: '#FFF' }]}>{g.title}</Text>
-                  <Text style={styles.grooveDesc}>{g.desc}</Text>
-                </View>
-                {active && <Ionicons name="checkmark-circle" size={20} color={THEME.primary} />}
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-
         {/* Volumes */}
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Volumes Independentes</Text>
 
           <View style={styles.volHeader}>
-            <Text style={styles.volLabel}>Volume do Click (Metrônomo)</Text>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.volLabel}>Metrônomo</Text>
+              <Text style={styles.grooveDesc}>
+                {loopSettings.metronomeEnabled ? 'Ativado' : 'Desativado'}
+              </Text>
+            </View>
+            <Switch
+              value={loopSettings.metronomeEnabled}
+              onValueChange={(metronomeEnabled) => updateLoopSettings({ metronomeEnabled })}
+              trackColor={{ false: '#262F45', true: 'rgba(56,189,248,0.5)' }}
+              thumbColor={loopSettings.metronomeEnabled ? THEME.cyan : '#94A3B8'}
+            />
+          </View>
+          <View style={styles.volHeader}>
+            <Text style={styles.volLabel}>Volume do Metrônomo</Text>
             <Text style={styles.volVal}>{Math.round(loopSettings.clickVolume * 100)}%</Text>
           </View>
           <RangeSlider
@@ -404,6 +362,7 @@ export const LoopsScreen: React.FC = () => {
             max={1}
             step={0.01}
             accentColor={THEME.cyan}
+            disabled={!loopSettings.metronomeEnabled}
             onChange={(clickVolume) => updateLoopSettings({ clickVolume })}
           />
 

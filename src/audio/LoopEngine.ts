@@ -2,9 +2,7 @@ import { createAudioPlayer, type AudioPlayer, type AudioSource } from 'expo-audi
 import type {
   ArrangerSectionId,
   ArrangerState,
-  DrumKitId,
   DrumVoiceName,
-  GroovePatternId,
   ImportedMidiPattern,
   LoopSettings,
   SequencerConfig,
@@ -18,17 +16,18 @@ const CLICK_ASSETS = {
   accent: require('../../assets/click/click_accent.wav') as AudioSource,
   beat: require('../../assets/click/click_beat.wav') as AudioSource,
   sub: require('../../assets/click/click_sub.wav') as AudioSource,
-  kick: require('../../assets/click/kick.wav') as AudioSource,
-  rim: require('../../assets/click/rim.wav') as AudioSource,
-  shaker: require('../../assets/click/shaker.wav') as AudioSource,
-  tamb: require('../../assets/click/tamb.wav') as AudioSource,
-  snare: require('../../assets/click/snare.wav') as AudioSource,
-  tom_hi: require('../../assets/click/tom_hi.wav') as AudioSource,
-  tom_lo: require('../../assets/click/tom_lo.wav') as AudioSource,
-  crash: require('../../assets/click/crash.wav') as AudioSource,
 };
 
 type VoiceKey = keyof typeof CLICK_ASSETS;
+type MainSectionId = Extract<ArrangerSectionId, 'mainA' | 'mainB' | 'mainC' | 'mainD'>;
+const MAIN_SECTIONS: MainSectionId[] = ['mainA', 'mainB', 'mainC', 'mainD'];
+
+function isMainSection(section: ArrangerSectionId): section is MainSectionId {
+  return MAIN_SECTIONS.includes(section as MainSectionId);
+}
+
+const LOOP_KIT_HIT_GAIN = 1.5;
+const LOOP_KIT_KICK_GAIN = 2;
 
 class VoicePool {
   private players: AudioPlayer[] = [];
@@ -103,6 +102,7 @@ export class LoopEngine {
   private running = false;
   private timer: ReturnType<typeof setTimeout> | null = null;
   private stepIndex16 = 0;
+  /** Absolute monotonic deadline for the next step; timer delays must not shift the beat grid. */
   private nextStepAtMs = 0;
 
   private settings: LoopSettings;
@@ -113,17 +113,21 @@ export class LoopEngine {
 
   private currentSection: ArrangerSectionId = 'mainA';
   private queuedSection: ArrangerSectionId | null = null;
+  private pendingBarActions: (() => void)[] = [];
   private currentStepIndex: number | null = null;
   private barInSection = 1;
   private targetBars = 0;
   private stopAfterCurrent = false;
-  private lastMainSection: 'mainA' | 'mainB' = 'mainA';
-  private crashOnBarStart = false;
-
-  /** Active loop package — overrides built-in grooves when set. */
+  private lastMainSection: MainSectionId = 'mainA';
+  /** Active loop package used for the selected arranger sections. */
   private activePackage: LoopPackage | null = null;
+  private pendingLoopPackage: LoopPackage | null = null;
+  private hasPendingLoopPackage = false;
+  private activeLoopSectionVariants: Partial<Record<ArrangerSectionId, string>>;
+  private pendingLoopSectionVariants: Partial<Record<ArrangerSectionId, string>> = {};
+  private hasPendingLoopSectionVariants = false;
 
-  /** External drum kit engine — when set, its sounds replace the built-in WAVs. */
+  /** Drum samples come from the selected kit; the metronome uses its separate click assets. */
   private drumKitEngine: DrumKitEngine | null = null;
 
   constructor(
@@ -137,6 +141,7 @@ export class LoopEngine {
   ) {
     this.settings = initialSettings;
     this.sequencer = initialSequencer;
+    this.activeLoopSectionVariants = { ...initialSequencer.loopSectionVariants };
     this.onBeat = callbacks?.onBeat;
     this.onArrangerChange = callbacks?.onArrangerChange;
     this.onEndFinished = callbacks?.onEndFinished;
@@ -145,7 +150,7 @@ export class LoopEngine {
   private ensurePools(): void {
     if (this.pools.size > 0) return;
     (Object.keys(CLICK_ASSETS) as VoiceKey[]).forEach((key) => {
-      const poolSize = key === 'shaker' || key === 'sub' || key === 'snare' ? 3 : 2;
+      const poolSize = key === 'sub' ? 3 : 2;
       this.pools.set(key, new VoicePool(CLICK_ASSETS[key], poolSize));
     });
   }
@@ -155,9 +160,26 @@ export class LoopEngine {
   }
 
   public updateSequencer(next: SequencerConfig): void {
+    const loopPackageChanged = next.activeLoopPackageId !== this.sequencer.activeLoopPackageId;
+    const variantsChanged = (
+      ['intro', 'mainA', 'mainB', 'mainC', 'mainD', 'fill', 'fill2', 'end'] as ArrangerSectionId[]
+    ).some(
+      (section) =>
+        next.loopSectionVariants?.[section] !== this.sequencer.loopSectionVariants?.[section]
+    );
     this.sequencer = next;
-    // Sync the active package whenever the config changes
-    this.activePackage = getLoopPackage(next.activeLoopPackageId);
+    if (loopPackageChanged) {
+      this.setLoopPackage(getLoopPackage(next.activeLoopPackageId));
+    }
+    if (variantsChanged) {
+      const variants = { ...next.loopSectionVariants };
+      if (this.running) {
+        this.pendingLoopSectionVariants = variants;
+        this.hasPendingLoopSectionVariants = true;
+      } else {
+        this.activeLoopSectionVariants = variants;
+      }
+    }
   }
 
   public isRunning(): boolean {
@@ -185,7 +207,7 @@ export class LoopEngine {
       this.stopAfterCurrent = Boolean(first.stopAfter) || first.section === 'end';
       this.targetBars =
         first.section === 'end' || first.stopAfter ? Math.max(1, first.bars || 1) : first.bars;
-      if (first.section === 'mainA' || first.section === 'mainB') {
+      if (isMainSection(first.section)) {
         this.lastMainSection = first.section;
       }
     } else {
@@ -197,7 +219,6 @@ export class LoopEngine {
     }
     this.queuedSection = null;
     this.barInSection = 1;
-    this.crashOnBarStart = this.currentSection !== 'intro';
     this.beginClock();
   }
 
@@ -220,22 +241,18 @@ export class LoopEngine {
           this.currentStepIndex = null;
           this.targetBars = 1;
         }
-        this.crashOnBarStart = false;
-      } else if (section === 'fill') {
+      } else if (section === 'fill' || section === 'fill2') {
         this.currentStepIndex = null;
         this.targetBars = 1;
-        this.queuedSection = this.resolveFillTarget();
-        this.crashOnBarStart = false;
+        this.queuedSection = this.resolveFillTarget(section);
       } else if (section === 'end') {
         this.currentStepIndex = null;
         this.targetBars = 1;
-        this.crashOnBarStart = false;
       } else {
-        this.lastMainSection = section;
+        if (isMainSection(section)) this.lastMainSection = section;
         const matchIdx = this.sequencer.steps.findIndex((s) => s.section === section);
         this.currentStepIndex = matchIdx >= 0 ? matchIdx : null;
         this.targetBars = 0;
-        this.crashOnBarStart = true;
       }
 
       this.beginClock();
@@ -247,19 +264,20 @@ export class LoopEngine {
     const subInBar = this.stepIndex16 % total16;
     const nearBarEnd = subInBar >= total16 - 4;
 
-    if (section === 'fill') {
-      const targetMain = this.resolveFillTarget();
+    if (section === 'fill' || section === 'fill2') {
       this.stopAfterCurrent = false;
-      if (this.currentSection === 'fill') {
-        this.queuedSection = targetMain;
+      if (this.currentSection === section) {
+        this.queuedSection = this.resolveFillTarget(section);
+      } else if (this.currentSection === 'fill' || this.currentSection === 'fill2') {
+        this.queuedSection = section;
       } else if (!nearBarEnd) {
-        this.currentSection = 'fill';
+        this.currentSection = section;
         this.currentStepIndex = null;
         this.barInSection = 1;
         this.targetBars = 1;
-        this.queuedSection = targetMain;
+        this.queuedSection = this.resolveFillTarget(section);
       } else {
-        this.queuedSection = 'fill';
+        this.queuedSection = section;
       }
       this.emitArranger();
       return;
@@ -285,9 +303,13 @@ export class LoopEngine {
     }
 
     this.stopAfterCurrent = false;
-    if (this.currentSection === 'intro' || this.currentSection === 'fill') {
+    if (
+      this.currentSection === 'intro' ||
+      this.currentSection === 'fill' ||
+      this.currentSection === 'fill2'
+    ) {
       this.queuedSection = section;
-      if (section === 'mainA' || section === 'mainB') {
+      if (isMainSection(section)) {
         this.lastMainSection = section;
       }
       this.emitArranger();
@@ -296,6 +318,39 @@ export class LoopEngine {
 
     this.queuedSection = section;
     this.emitArranger();
+  }
+
+  public setLoopSectionVariant(section: ArrangerSectionId, variant: string): void {
+    const variants = { ...this.sequencer.loopSectionVariants, [section]: variant };
+    this.sequencer = { ...this.sequencer, loopSectionVariants: variants };
+    if (this.running) {
+      this.pendingLoopSectionVariants = variants;
+      this.hasPendingLoopSectionVariants = true;
+    } else {
+      this.activeLoopSectionVariants = variants;
+    }
+  }
+
+  public triggerSectionAtNextBar(section: ArrangerSectionId): void {
+    if (!this.running) {
+      this.triggerSection(section);
+      return;
+    }
+
+    this.stopAfterCurrent = false;
+    this.queuedSection = section;
+    if (isMainSection(section)) {
+      this.lastMainSection = section;
+    }
+    this.emitArranger();
+  }
+
+  public scheduleAtNextBar(action: () => void): void {
+    if (!this.running) {
+      action();
+      return;
+    }
+    this.pendingBarActions.push(action);
   }
 
   public advanceSequenceStep(): void {
@@ -310,15 +365,15 @@ export class LoopEngine {
     const nextStep = steps[nextIdx];
     if (!nextStep) return;
 
-    if (nextStep.section === 'fill') {
+    if (nextStep.section === 'fill' || nextStep.section === 'fill2') {
       this.currentStepIndex = nextIdx;
-      this.currentSection = 'fill';
+      this.currentSection = nextStep.section;
       this.barInSection = 1;
       this.targetBars = Math.max(1, nextStep.bars || 1);
       this.stopAfterCurrent = Boolean(nextStep.stopAfter);
       this.queuedSection = nextStep.stopAfter
         ? null
-        : steps[nextIdx + 1]?.section ?? this.resolveFillTarget();
+        : this.resolveFillTarget(nextStep.section);
       this.emitArranger();
       return;
     }
@@ -335,14 +390,35 @@ export class LoopEngine {
       this.timer = null;
     }
     this.queuedSection = null;
+    this.pendingBarActions = [];
     this.barInSection = 1;
     this.stopAfterCurrent = false;
     this.emitArranger();
   }
 
-  /** Set (or clear) the active loop package. Takes effect on the next tick. */
+  /** Queue loop package changes at the next bar while playback is active. */
   public setLoopPackage(pkg: LoopPackage | null): void {
+    if (this.running) {
+      this.pendingLoopPackage = pkg;
+      this.hasPendingLoopPackage = true;
+      return;
+    }
     this.activePackage = pkg;
+    this.pendingLoopPackage = null;
+    this.hasPendingLoopPackage = false;
+  }
+
+  private applyPendingLoopPackage(): void {
+    if (this.hasPendingLoopPackage) {
+      this.activePackage = this.pendingLoopPackage;
+      this.pendingLoopPackage = null;
+      this.hasPendingLoopPackage = false;
+    }
+    if (this.hasPendingLoopSectionVariants) {
+      this.activeLoopSectionVariants = this.pendingLoopSectionVariants;
+      this.pendingLoopSectionVariants = {};
+      this.hasPendingLoopSectionVariants = false;
+    }
   }
 
   /**
@@ -366,24 +442,51 @@ export class LoopEngine {
       clearTimeout(this.timer);
       this.timer = null;
     }
+    this.applyPendingLoopPackage();
     this.running = true;
     this.stepIndex16 = 0;
-    this.nextStepAtMs = Date.now();
+    this.nextStepAtMs = performance.now();
     this.emitArranger();
     this.scheduleNextTick();
   }
 
-  private resolveFillTarget(): 'mainA' | 'mainB' {
-    switch (this.sequencer.fillTarget) {
+  private resolveFillTarget(section: 'fill' | 'fill2'): MainSectionId {
+    const fillVariants =
+      this.activePackage?.sections.filter((item) => item.section === 'fill') ?? [];
+    const configuredVariant =
+      this.activeLoopSectionVariants[section] ?? this.activeLoopSectionVariants.fill;
+    const selectedVariant =
+      fillVariants.find((item) => item.variant === configuredVariant) ?? fillVariants[0];
+    const targetKey = selectedVariant && this.activePackage
+      ? `${this.activePackage.id}:${selectedVariant.variant}`
+      : null;
+    const target = targetKey
+      ? this.sequencer.fillVariantTargets?.[targetKey] ?? 'alternate'
+      : 'alternate';
+
+    switch (target) {
       case 'mainA':
         return 'mainA';
       case 'mainB':
         return 'mainB';
+      case 'mainC':
+        return 'mainC';
+      case 'mainD':
+        return 'mainD';
       case 'stay':
         return this.lastMainSection;
       case 'alternate':
       default:
-        return this.lastMainSection === 'mainA' ? 'mainB' : 'mainA';
+        switch (this.lastMainSection) {
+          case 'mainA':
+            return 'mainB';
+          case 'mainB':
+            return 'mainA';
+          case 'mainC':
+            return 'mainD';
+          case 'mainD':
+            return 'mainC';
+        }
     }
   }
 
@@ -394,10 +497,6 @@ export class LoopEngine {
 
   private scheduleNextTick(): void {
     if (!this.running) return;
-    const now = Date.now();
-    if (now - this.nextStepAtMs > 250) {
-      this.nextStepAtMs = now;
-    }
 
     const shouldContinue = this.fireStep16(this.stepIndex16);
     if (!shouldContinue) {
@@ -409,7 +508,7 @@ export class LoopEngine {
 
     this.stepIndex16 += 1;
     this.nextStepAtMs += this.getStep16IntervalMs();
-    const delay = Math.max(6, this.nextStepAtMs - Date.now());
+    const delay = Math.max(6, this.nextStepAtMs - performance.now());
     this.timer = setTimeout(() => this.scheduleNextTick(), delay);
   }
 
@@ -424,13 +523,11 @@ export class LoopEngine {
     if (step16 > 0 && step16InBar === 0) {
       const outcome = this.handleBarBoundary();
       if (outcome === 'stop') {
-        const gv = this.settings.grooveVolume;
-        if (gv > 0.01 && this.settings.groove !== 'click-only') {
-          this.triggerDrumVoice('kick', gv * 0.9);
-          this.triggerDrumVoice('crash', gv * 0.9);
-        }
+        this.flushPendingBarActions();
         return false;
       }
+      this.applyPendingLoopPackage();
+      this.flushPendingBarActions();
     }
 
     if (sub16 === 0) {
@@ -439,7 +536,7 @@ export class LoopEngine {
 
     // 1. Click Track
     const cv = this.settings.clickVolume;
-    if (cv > 0.01 && (sub16 === 0 || sub16 === 2)) {
+    if (this.settings.metronomeEnabled && cv > 0.01 && (sub16 === 0 || sub16 === 2)) {
       if (sub16 === 0) {
         if (beatIndex === 0) {
           this.pools.get('accent')?.trigger(cv);
@@ -453,39 +550,30 @@ export class LoopEngine {
       }
     }
 
-    // 2. Arranger MIDI / Groove Pattern
+    // 2. Arranger MIDI / Loop Package
     const gv = this.settings.grooveVolume;
-    if (gv > 0.01 && this.settings.groove !== 'click-only') {
-      if (step16InBar === 0 && this.crashOnBarStart) {
-        this.triggerDrumVoice('crash', gv * 0.72);
-        this.crashOnBarStart = false;
-      }
-
-      // Priority: custom MIDI > loop package > built-in groove
+    if (gv > 0.01) {
       const customMidi = this.sequencer.customMidiPatterns?.[this.currentSection];
+      const pkgSection = this.getLoopPackageSection(this.currentSection);
+
+      // Imported MIDI overrides the selected loop package for its section.
       if (customMidi && customMidi.hits.length > 0) {
         this.triggerCustomMidiStep(customMidi, step16InBar, gv);
       } else {
-        const pkgSection = this.activePackage?.sections[this.currentSection];
-        if (pkgSection) {
-          // Loop package — fires on all 16 sub-steps (full resolution)
-          this.triggerPacoteStep(pkgSection, step16InBar, gv);
-        } else if (sub16 === 0 || sub16 === 2) {
-          // Built-in grooves only fire on beat + 8th upbeat
-          this.triggerBuiltInPattern(
-            this.currentSection,
-            this.settings.groove,
-            this.settings.timeSignature,
-            beatIndex,
-            sub16 === 2 ? 1 : 0,
-            beatsPerBar,
-            gv
-          );
-        }
+        if (pkgSection) this.triggerPacoteStep(pkgSection, step16InBar, gv);
       }
     }
 
     return true;
+  }
+
+  private getLoopPackageSection(section: ArrangerSectionId): LoopPackageSection | undefined {
+    const packageSection = section === 'fill2' ? 'fill' : section;
+    const variants =
+      this.activePackage?.sections.filter((item) => item.section === packageSection) ?? [];
+    const selected =
+      this.activeLoopSectionVariants[section] ?? this.activeLoopSectionVariants[packageSection];
+    return variants.find((item) => item.variant === selected) ?? variants[0];
   }
 
   private triggerCustomMidiStep(
@@ -513,63 +601,30 @@ export class LoopEngine {
   }
 
   private triggerDrumVoice(voice: DrumVoiceName, volume: number): void {
-    // If an external drum kit engine is loaded, try it first
     if (this.drumKitEngine?.isLoaded()) {
-      const handled = this.drumKitEngine.trigger(voice, Math.min(1, volume));
-      if (handled) return;
-      // fell through — no matching piece in this kit, use built-in WAV
+      const gain = voice === 'kick' ? LOOP_KIT_KICK_GAIN : LOOP_KIT_HIT_GAIN;
+      this.drumKitEngine.trigger(voice, Math.min(1, volume * gain));
     }
-
-    const kit: DrumKitId = this.sequencer.drumKitId ?? 'worship-acoustic';
-
-    // Map voice character per Drum Kit!
-    let mapped: VoiceKey = voice;
-    let scale = 1.0;
-
-    if (kit === 'cajon-organic') {
-      if (voice === 'snare') {
-        mapped = 'rim';
-        scale = 0.92;
-      } else if (voice === 'kick') {
-        scale = 0.78;
-      } else if (voice === 'crash') {
-        mapped = 'tamb';
-        scale = 0.95;
-      } else if (voice === 'tom_hi') {
-        mapped = 'rim';
-        scale = 0.85;
-      }
-    } else if (kit === 'electronic-ambient') {
-      if (voice === 'rim') {
-        mapped = 'sub';
-        scale = 0.9;
-      } else if (voice === 'snare') {
-        mapped = 'rim';
-        scale = 0.85;
-      } else if (voice === 'tamb') {
-        mapped = 'shaker';
-        scale = 0.8;
-      } else if (voice === 'kick') {
-        scale = 1.05;
-      }
-    }
-
-    this.pools.get(mapped)?.trigger(Math.min(1, volume * scale));
   }
 
   private handleBarBoundary(): 'continue' | 'stop' {
+    if (this.queuedSection) {
+      const nextSec = this.queuedSection;
+      this.queuedSection = null;
+      this.transitionToSection(nextSec);
+      return 'continue';
+    }
+
     if ((this.currentSection === 'end' || this.stopAfterCurrent) && this.barInSection >= this.targetBars) {
       return 'stop';
     }
 
-    if (this.queuedSection) {
-      const nextSec = this.queuedSection;
-      this.queuedSection = null;
-      this.transitionToSection(nextSec, true);
-      return 'continue';
-    }
-
     if (this.targetBars > 0 && this.barInSection >= this.targetBars) {
+      if (this.currentSection === 'fill' || this.currentSection === 'fill2') {
+        this.transitionToSection(this.resolveFillTarget(this.currentSection));
+        return 'continue';
+      }
+
       if (this.currentStepIndex !== null) {
         const steps = this.sequencer.steps;
         const nextIdx = this.currentStepIndex + 1;
@@ -583,9 +638,8 @@ export class LoopEngine {
             nextStep.section === 'end' || nextStep.stopAfter
               ? Math.max(1, nextStep.bars || 1)
               : nextStep.bars;
-          if (nextStep.section === 'mainA' || nextStep.section === 'mainB') {
+          if (isMainSection(nextStep.section)) {
             this.lastMainSection = nextStep.section;
-            this.crashOnBarStart = true;
           }
           this.emitArranger();
           return 'continue';
@@ -594,16 +648,12 @@ export class LoopEngine {
 
       if (this.currentSection === 'intro') {
         const firstMain =
-          this.sequencer.steps.find((s) => s.section === 'mainA' || s.section === 'mainB')
+          this.sequencer.steps.find((s) => isMainSection(s.section))
             ?.section ?? 'mainA';
-        this.transitionToSection(firstMain, true);
+        this.transitionToSection(firstMain);
         return 'continue';
       }
-      if (this.currentSection === 'fill') {
-        this.transitionToSection(this.resolveFillTarget(), true);
-        return 'continue';
-      }
-      if (this.currentSection === 'mainA' || this.currentSection === 'mainB') {
+      if (isMainSection(this.currentSection)) {
         this.barInSection = 1;
         this.targetBars = 0;
         this.emitArranger();
@@ -616,7 +666,13 @@ export class LoopEngine {
     return 'continue';
   }
 
-  private transitionToSection(sec: ArrangerSectionId, withCrash: boolean): void {
+  private flushPendingBarActions(): void {
+    const actions = this.pendingBarActions;
+    this.pendingBarActions = [];
+    actions.forEach((action) => action());
+  }
+
+  private transitionToSection(sec: ArrangerSectionId): void {
     this.currentSection = sec;
     this.barInSection = 1;
 
@@ -626,161 +682,30 @@ export class LoopEngine {
       const st = matchIdx >= 0 ? this.sequencer.steps[matchIdx] : undefined;
       this.targetBars = st ? Math.max(1, st.bars || 1) : 1;
       this.stopAfterCurrent = Boolean(st?.stopAfter);
-      this.crashOnBarStart = false;
     } else if (sec === 'fill') {
       this.currentStepIndex = matchIdx >= 0 ? matchIdx : null;
       this.targetBars = 1;
       this.stopAfterCurrent = false;
-      this.queuedSection =
-        matchIdx >= 0 && this.sequencer.steps[matchIdx + 1]
-          ? this.sequencer.steps[matchIdx + 1].section
-          : this.resolveFillTarget();
-      this.crashOnBarStart = false;
+    } else if (sec === 'fill2') {
+      this.currentStepIndex = null;
+      this.targetBars = 1;
+      this.stopAfterCurrent = false;
     } else if (sec === 'end') {
       this.currentStepIndex = null;
       this.targetBars = 1;
       this.stopAfterCurrent = true;
-      this.crashOnBarStart = false;
     } else {
-      this.lastMainSection = sec;
+      if (isMainSection(sec)) this.lastMainSection = sec;
       this.currentStepIndex = matchIdx >= 0 ? matchIdx : null;
       this.targetBars = 0;
       this.stopAfterCurrent = false;
-      this.crashOnBarStart = withCrash;
+    }
+
+    if (sec === 'fill' || sec === 'fill2') {
+      this.queuedSection = this.resolveFillTarget(sec);
     }
 
     this.emitArranger();
-  }
-
-  private triggerBuiltInPattern(
-    section: ArrangerSectionId,
-    groove: GroovePatternId,
-    ts: TimeSignatureId,
-    beat: number,
-    sub: number,
-    beatsPerBar: number,
-    gv: number
-  ): void {
-    if (section === 'intro') {
-      if (sub === 0) {
-        this.triggerDrumVoice('rim', gv * (beat === 0 ? 0.85 : 0.65));
-      }
-      this.triggerDrumVoice('shaker', gv * (sub === 0 ? 0.55 : 0.35));
-      if (this.barInSection >= this.targetBars && beat >= beatsPerBar - 2) {
-        this.triggerDrumVoice('snare', gv * (sub === 0 ? 0.6 : 0.45));
-        if (beat === beatsPerBar - 1 && sub === 1) {
-          this.triggerDrumVoice('tom_lo', gv * 0.78);
-        }
-      }
-      return;
-    }
-
-    if (section === 'fill') {
-      if (beat === 0 && sub === 0) {
-        this.triggerDrumVoice('kick', gv * 0.85);
-        this.triggerDrumVoice('rim', gv * 0.65);
-      } else if (beat < beatsPerBar - 2) {
-        this.triggerDrumVoice('shaker', gv * 0.45);
-        if (sub === 0) this.triggerDrumVoice('snare', gv * 0.55);
-      } else if (beat === beatsPerBar - 2) {
-        this.triggerDrumVoice('snare', gv * (sub === 0 ? 0.75 : 0.6));
-        if (sub === 1) this.triggerDrumVoice('tom_hi', gv * 0.72);
-      } else {
-        if (sub === 0) {
-          this.triggerDrumVoice('tom_hi', gv * 0.85);
-          this.triggerDrumVoice('kick', gv * 0.75);
-        } else {
-          this.triggerDrumVoice('tom_lo', gv * 0.92);
-          this.triggerDrumVoice('snare', gv * 0.65);
-        }
-      }
-      return;
-    }
-
-    if (section === 'end') {
-      if (beat === 0 && sub === 0) {
-        this.triggerDrumVoice('kick', gv * 0.9);
-        this.triggerDrumVoice('snare', gv * 0.7);
-      } else if (beat < beatsPerBar - 1 && sub === 0) {
-        this.triggerDrumVoice('rim', gv * 0.7);
-        this.triggerDrumVoice('shaker', gv * 0.45);
-      } else if (beat === beatsPerBar - 1) {
-        if (sub === 0) this.triggerDrumVoice('tom_hi', gv * 0.75);
-        if (sub === 1) this.triggerDrumVoice('tom_lo', gv * 0.85);
-      }
-      return;
-    }
-
-    const isMainB = section === 'mainB';
-    const intensity = isMainB ? 1.0 : 0.76;
-
-    if (groove === 'shaker-pulse') {
-      this.triggerDrumVoice('shaker', gv * intensity * (sub === 0 ? (beat === 0 ? 0.95 : 0.7) : 0.42));
-      if (isMainB && sub === 0 && (beat === 0 || beat === 2)) {
-        this.triggerDrumVoice('tamb', gv * 0.55);
-      }
-      if (isMainB && sub === 0 && beat === 0) {
-        this.triggerDrumVoice('kick', gv * 0.65);
-      }
-      return;
-    }
-
-    if (groove === 'ambient-tamb') {
-      this.triggerDrumVoice('shaker', gv * intensity * (sub === 0 ? 0.55 : 0.32));
-      if (sub === 0 && (beat === 2 || (ts === '3/4' && beat === 1) || (ts === '6/8' && beat === 3))) {
-        this.triggerDrumVoice('tamb', gv * intensity * 0.75);
-      }
-      if (isMainB && sub === 0 && beat === 0) {
-        this.triggerDrumVoice('kick', gv * 0.75);
-      }
-      return;
-    }
-
-    if (groove === 'soft-cajon') {
-      this.triggerDrumVoice('shaker', gv * intensity * (sub === 0 ? 0.5 : 0.28));
-      if (sub === 0 && beat === 0) {
-        this.triggerDrumVoice('kick', gv * intensity * 0.9);
-      } else if (ts === '4/4' && beat === 2 && sub === (isMainB ? 0 : 1)) {
-        this.triggerDrumVoice('kick', gv * intensity * 0.7);
-      } else if (isMainB && ts === '4/4' && beat === 2 && sub === 1) {
-        this.triggerDrumVoice('kick', gv * 0.65);
-      }
-      if (
-        sub === 0 &&
-        ((ts === '4/4' && (beat === 1 || beat === 3)) ||
-          (ts === '3/4' && beat === 2) ||
-          (ts === '6/8' && beat === 3) ||
-          (ts === '2/4' && beat === 1))
-      ) {
-        this.triggerDrumVoice(isMainB ? 'snare' : 'rim', gv * intensity * 0.78);
-        if (isMainB) this.triggerDrumVoice('tamb', gv * 0.48);
-      }
-      return;
-    }
-
-    // 'worship-full'
-    this.triggerDrumVoice('shaker', gv * intensity * (sub === 0 ? 0.65 : 0.4));
-    if (sub === 0 && beat === 0) {
-      this.triggerDrumVoice('kick', gv * intensity * 0.95);
-      if (isMainB) this.triggerDrumVoice('tamb', gv * 0.5);
-    } else if (ts === '4/4' && beat === 2 && sub === 0) {
-      this.triggerDrumVoice('kick', gv * intensity * 0.8);
-    } else if (isMainB && ts === '4/4' && ((beat === 1 && sub === 1) || (beat === 2 && sub === 1))) {
-      this.triggerDrumVoice('kick', gv * 0.68);
-    }
-
-    if (
-      sub === 0 &&
-      ((ts === '4/4' && (beat === 1 || beat === 3)) ||
-        (ts === '3/4' && beat === 2) ||
-        (ts === '6/8' && beat === 3) ||
-        (ts === '2/4' && beat === 1))
-    ) {
-      this.triggerDrumVoice(isMainB ? 'snare' : 'rim', gv * intensity * 0.85);
-      if (isMainB) {
-        this.triggerDrumVoice('tamb', gv * 0.68);
-      }
-    }
   }
 
   private emitArranger(): void {

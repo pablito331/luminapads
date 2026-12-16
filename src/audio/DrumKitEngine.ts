@@ -1,7 +1,6 @@
 /**
  * DrumKitEngine — loads a .kit.json drum kit (audio OGG base64) and plays
- * individual pieces on demand, acting as a drop-in replacement for the
- * built-in WAV pools inside LoopEngine.
+ * individual pieces on demand for the loop sequencer.
  *
  * Lifecycle:
  *   const engine = new DrumKitEngine();
@@ -10,57 +9,108 @@
  *   engine.dispose();
  */
 
-import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
+import { createAudioPlayer, type AudioPlayer, type AudioSource } from 'expo-audio';
 import { Directory, File, Paths } from 'expo-file-system';
+import { Platform } from 'react-native';
 import type { DrumKitCatalogEntry, KitPieceRaw } from '../data/drumKitPackages';
-
-/** Drum voice names that come from the loop packages / LoopEngine */
-export type DrumVoiceName =
-  | 'kick'
-  | 'snare'
-  | 'rim'
-  | 'shaker'
-  | 'tamb'
-  | 'tom_hi'
-  | 'tom_lo'
-  | 'crash';
+import type { DrumVoiceName } from '../types/audio';
+export type { DrumVoiceName } from '../types/audio';
 
 /**
  * Map from LoopEngine / pacote voice names → kit piece names.
  * When a voice has no match in the loaded kit we fall back to the nearest
- * available piece (or silence).
+ * available piece in the selected kit (or silence).
  */
 const VOICE_TO_PIECE: Record<DrumVoiceName, string[]> = {
-  kick:    ['kick'],
-  snare:   ['snare'],
-  rim:     ['rim', 'snare'],          // rim → try rim, fallback snare
-  shaker:  ['shaker', 'hihat'],       // shaker → try shaker, fallback hi-hat
-  tamb:    ['hihat-open', 'hihat'],   // tamborim → open hi-hat
-  tom_hi:  ['tom-high', 'tom-low'],
-  tom_lo:  ['tom-low', 'tom-high'],
-  crash:   ['crash', 'ride'],
+  kick: ['kick'],
+  snare: ['snare', 'snare-electric'],
+  rim: ['rim', 'snare'],
+  shaker: ['shaker', 'hihat'],
+  tamb: ['pandeiro', 'shaker', 'hihat', 'hihat-open', 'ride'],
+  tom_hi: ['tom-high', 'tom-low'],
+  tom_lo: ['tom-low', 'tom-high'],
+  crash: ['crash', 'ride'],
+  clap: ['clap', 'snare', 'rim'],
+  hihat: ['hihat', 'hihat-pedal', 'shaker'],
+  'hihat-open': ['hihat-open', 'hihat', 'ride'],
+  ride: ['ride', 'ride-bell', 'crash', 'hihat-open'],
+  pandeiro: ['pandeiro', 'shaker', 'hihat', 'hihat-open', 'ride'],
+  'tom-high': ['tom-high', 'tom-low'],
+  'tom-low': ['tom-low', 'tom-high'],
 };
+
+const KIT_PIECE_GAIN: Record<string, Record<string, number>> = {
+  bigmono: { 'hihat-open': 0.55 },
+};
+const POLYPHONY_PER_SAMPLE = 4;
+const SAME_SAMPLE_RETRIGGER_GUARD_MS = 12;
+
+function getPoolKey(sample: KitPieceRaw, midiNote?: number): string {
+  const sourceName = sample.sourceName?.toLowerCase() ?? '';
+  if (sample.piece === 'snare') {
+    if (sourceName.includes('rimshot') || sourceName.includes('side stick') || midiNote === 37) {
+      return 'rim';
+    }
+    if (sourceName.includes('electric snare') || midiNote === 40) return 'snare-electric';
+  }
+  if (sample.piece === 'hihat' && (sourceName.includes('pedal') || midiNote === 44)) {
+    return 'hihat-pedal';
+  }
+  if (sample.piece === 'ride' && (sourceName.includes('bell') || midiNote === 53)) {
+    return 'ride-bell';
+  }
+  if (
+    (sample.piece === 'tom-low' || sample.piece === 'tom-high') &&
+    (sourceName.includes('high') ||
+      sourceName.includes('hi-mid') ||
+      midiNote === 43 ||
+      midiNote === 48 ||
+      midiNote === 50)
+  ) {
+    return 'tom-high';
+  }
+  return sample.piece;
+}
 
 class PiecePool {
   private players: AudioPlayer[] = [];
+  private triggerVersions: number[] = [];
   private cursor = 0;
+  private lastTriggerAtMs = Number.NEGATIVE_INFINITY;
 
   constructor(players: AudioPlayer[]) {
     this.players = players;
+    this.triggerVersions = players.map(() => 0);
   }
 
   public trigger(volume: number): void {
     if (volume <= 0.01 || this.players.length === 0) return;
-    const p = this.players[this.cursor % this.players.length];
+    const now = performance.now();
+    if (now - this.lastTriggerAtMs < SAME_SAMPLE_RETRIGGER_GUARD_MS) return;
+    this.lastTriggerAtMs = now;
+
+    const index = this.cursor % this.players.length;
+    const p = this.players[index];
     this.cursor += 1;
+    const version = ++this.triggerVersions[index];
     try {
       p.volume = Math.max(0, Math.min(1, volume));
       p.seekTo(0)
-        .then(() => p.play())
+        .then(() => {
+          if (this.triggerVersions[index] === version) p.play();
+        })
         .catch(() => {
+          if (this.triggerVersions[index] !== version) return;
           try { p.play(); } catch { /* ignore */ }
         });
     } catch { /* ignore rapid trigger */ }
+  }
+
+  public choke(): void {
+    for (let index = 0; index < this.players.length; index += 1) {
+      this.triggerVersions[index] += 1;
+      try { this.players[index].pause(); } catch { /* ignore */ }
+    }
   }
 
   public dispose(): void {
@@ -68,6 +118,7 @@ class PiecePool {
       try { p.pause(); p.remove(); } catch { /* ignore */ }
     }
     this.players = [];
+    this.triggerVersions = [];
   }
 }
 
@@ -81,16 +132,25 @@ export class DrumKitEngine {
     this.dispose();
     this.kitId = entry.id;
 
-    const dir = new Directory(Paths.cache, 'drum_kits', entry.id);
-    dir.create({ intermediates: true, idempotent: true });
+    const cacheDir = Platform.OS === 'web' ? null : new Directory(Paths.cache, 'drum_kits', entry.id);
+    cacheDir?.create({ intermediates: true, idempotent: true });
 
-    // Group pieces by piece name — multiple samples per voice (e.g. two snares)
+    const midiNoteBySourceName = new Map<string, number>();
+    for (const instrument of entry.raw.meta?.instruments ?? []) {
+      if (instrument.name) {
+        midiNoteBySourceName.set(instrument.name.trim().toLowerCase(), instrument.note);
+      }
+    }
+
+    // Keep distinct articulations in separate pools instead of alternating them.
     const grouped = new Map<string, KitPieceRaw[]>();
     for (const piece of entry.raw.pieces) {
       if (!piece.audio?.dataBase64) continue;
-      const list = grouped.get(piece.piece) ?? [];
+      const sourceName = piece.sourceName?.trim().toLowerCase() ?? '';
+      const poolKey = getPoolKey(piece, midiNoteBySourceName.get(sourceName));
+      const list = grouped.get(poolKey) ?? [];
       list.push(piece);
-      grouped.set(piece.piece, list);
+      grouped.set(poolKey, list);
     }
 
     // Write each sample to cache and create players
@@ -106,21 +166,32 @@ export class DrumKitEngine {
                   : sample.audio.mimeType === 'audio/mp3' || sample.audio.mimeType === 'audio/mpeg' ? 'mp3'
                   : 'ogg';
 
-        const file = new File(dir, `${pieceName}_${i}.${ext}`);
-        if (!file.exists) {
-          file.create();
-          await file.write(sample.audio.dataBase64, { encoding: 'base64' });
+        let source: AudioSource;
+        if (Platform.OS === 'web') {
+          source = {
+            uri: `data:${sample.audio.mimeType || `audio/${ext}`};base64,${sample.audio.dataBase64}`,
+          };
+        } else {
+          if (!cacheDir) throw new Error('Audio cache directory is unavailable.');
+          const file = new File(cacheDir, `${pieceName}_${i}.${ext}`);
+          if (!file.exists) {
+            file.create();
+            await file.write(sample.audio.dataBase64, { encoding: 'base64' });
+          }
+          source = { uri: file.uri };
         }
 
-        try {
-          const player = createAudioPlayer(
-            { uri: file.uri },
-            { updateInterval: 1000, keepAudioSessionActive: true }
-          );
-          player.loop = false;
-          players.push(player);
-        } catch {
-          // skip if player creation fails
+        for (let voice = 0; voice < POLYPHONY_PER_SAMPLE; voice += 1) {
+          try {
+            const player = createAudioPlayer(
+              source,
+              { updateInterval: 1000, keepAudioSessionActive: true }
+            );
+            player.loop = false;
+            players.push(player);
+          } catch (error) {
+            console.warn(`[DrumKitEngine] Could not create a player for "${pieceName}".`, error);
+          }
         }
       }
 
@@ -142,15 +213,17 @@ export class DrumKitEngine {
    */
   public trigger(voice: DrumVoiceName, volume: number): boolean {
     if (!this.loaded) return false;
-    const candidates = VOICE_TO_PIECE[voice] ?? [voice as string];
+    if (voice === 'hihat') this.pools.get('hihat-open')?.choke();
+    if (voice === 'hihat-open') this.pools.get('hihat')?.choke();
+    const candidates = VOICE_TO_PIECE[voice];
     for (const piece of candidates) {
       const pool = this.pools.get(piece);
       if (pool) {
-        pool.trigger(volume);
+        pool.trigger(volume * (KIT_PIECE_GAIN[this.kitId ?? '']?.[piece] ?? 1));
         return true;
       }
     }
-    return false; // no match — caller should use fallback WAV
+    return false; // no matching piece in the selected kit
   }
 
   public dispose(): void {

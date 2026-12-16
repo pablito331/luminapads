@@ -1,6 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { Platform } from 'react-native';
 import { ClipEngine } from '../audio/ClipEngine';
 import { LoopEngine, type BeatTickInfo } from '../audio/LoopEngine';
 import { PadEngine, type EngineSnapshot } from '../audio/PadEngine';
@@ -12,6 +13,7 @@ import {
   DEFAULT_SEQUENCER_CONFIG,
   DEFAULT_SETLISTS,
 } from '../data/presets';
+import { DEFAULT_INPUT_CONFIG } from '../data/inputDefaults';
 import {
   deleteAudioClipFile,
   deleteCustomKitFiles,
@@ -23,6 +25,7 @@ import {
   saveAudioClips,
   saveCustomKits,
   saveEnvelope,
+  saveInputConfig,
   saveLayers,
   saveLoopSettings,
   saveNotation,
@@ -31,7 +34,12 @@ import {
   saveSetlists,
   saveSoloKitId,
 } from '../services/storage';
-import { getLoopPackage } from '../data/loopPackages';
+import {
+  connectMidiInput,
+  isMidiInputSupported,
+  listMidiInputs,
+  type DesktopMidiMessage,
+} from '../services/desktopMidi';
 import { getDrumKitPackage } from '../data/drumKitPackages';
 import { DrumKitEngine } from '../audio/DrumKitEngine';
 import type {
@@ -52,8 +60,9 @@ import type {
   Setlist,
   SetlistSong,
 } from '../types/audio';
+import type { InputConfig, InputLearnSource, InputLearnTarget, PadInputBinding } from '../types/inputs';
 
-export type AppTabId = 'dual' | 'stage' | 'loops' | 'sequencer' | 'studio';
+export type AppTabId = 'dual' | 'stage' | 'studio';
 
 interface PadsContextValue {
   ready: boolean;
@@ -70,6 +79,19 @@ interface PadsContextValue {
   envelope: EnvelopeSettings;
   loopSettings: LoopSettings;
   sequencer: SequencerConfig;
+  inputConfig: InputConfig;
+  inputLearning: InputLearnTarget | null;
+  midiInputNames: string[];
+  midiInputStatus: string;
+  updateInputConfig: (patch: Partial<InputConfig>) => void;
+  updateInputBinding: (
+    note: NoteId,
+    quality: KeyQuality,
+    patch: Partial<PadInputBinding>
+  ) => void;
+  startInputLearning: (note: NoteId, quality: KeyQuality, source: InputLearnSource) => void;
+  finishInputLearning: () => void;
+  refreshMidiInputs: () => Promise<void>;
   audioClips: AudioClipItem[];
   activeClipIds: string[];
   notation: NotationStyle;
@@ -115,6 +137,9 @@ interface PadsContextValue {
   addAudioClip: (clip: AudioClipItem) => void;
   removeAudioClip: (id: string) => void;
   toggleAudioClip: (clip: AudioClipItem) => void;
+  triggerAudioClipAtNextBar: (clip: AudioClipItem) => void;
+  triggerSectionAtNextBar: (section: ArrangerSectionId, variant?: string) => void;
+  triggerLinkedIntro: (section: ArrangerSectionId, clip?: AudioClipItem, variant?: string) => void;
   updateAudioClip: (id: string, patch: Partial<AudioClipItem>) => void;
 
   // Setlist controls
@@ -137,7 +162,7 @@ const PadsContext = createContext<PadsContextValue | null>(null);
 function resolveTargetTab(target: PadSyncTargetTab): AppTabId | null {
   if (target === 'dual') return 'dual';
   if (target === 'stage') return 'stage';
-  if (target === 'loops') return 'loops';
+  if (target === 'loops') return null;
   return null;
 }
 
@@ -153,6 +178,10 @@ export const PadsProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [envelope, setEnvelopeState] = useState<EnvelopeSettings>(DEFAULT_ENVELOPE);
   const [loopSettings, setLoopSettingsState] = useState<LoopSettings>(DEFAULT_LOOP_SETTINGS);
   const [sequencer, setSequencerState] = useState<SequencerConfig>(DEFAULT_SEQUENCER_CONFIG);
+  const [inputConfig, setInputConfigState] = useState<InputConfig>(DEFAULT_INPUT_CONFIG);
+  const [inputLearning, setInputLearning] = useState<InputLearnTarget | null>(null);
+  const [midiInputNames, setMidiInputNames] = useState<string[]>([]);
+  const [midiRuntimeStatus, setMidiRuntimeStatus] = useState('Nenhum controlador MIDI conectado.');
   const [notation, setNotationState] = useState<NotationStyle>('sharp');
   const [setlists, setSetlistsState] = useState<Setlist[]>(DEFAULT_SETLISTS);
   const [activeSetlistId, setActiveSetlistIdState] = useState<string>('');
@@ -182,6 +211,10 @@ export const PadsProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const drumKitEngineRef = useRef<DrumKitEngine | null>(null);
   const clipEngineRef = useRef<ClipEngine | null>(null);
   const sequencerRef = useRef<SequencerConfig>(DEFAULT_SEQUENCER_CONFIG);
+  const inputConfigRef = useRef(inputConfig);
+  const inputLearningRef = useRef(inputLearning);
+  const playKeyRef = useRef<(note: NoteId, quality?: KeyQuality) => Promise<void>>(async () => {});
+  const fadeOutStopRef = useRef<() => void>(() => {});
   const envelopeRef = useRef<EnvelopeSettings>(DEFAULT_ENVELOPE);
   const syncTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const tapTimesRef = useRef<number[]>([]);
@@ -208,13 +241,125 @@ export const PadsProvider: React.FC<{ children: React.ReactNode }> = ({ children
     ];
   }, [layers, soloKitId]);
 
-  if (!padEngineRef.current) {
+  const activeSong = useMemo(
+    () => setlists.flatMap((setlist) => setlist.songs).find((song) => song.id === activeSongId),
+    [setlists, activeSongId]
+  );
+
+  const handleLoopEndFinished = useCallback((endedSection: ArrangerSectionId) => {
+    if (endedSection === 'end' && sequencerRef.current.endFadesPad) {
+      padEngineRef.current?.fadeOutStop();
+    }
+  }, []);
+
+  const updateInputConfig = useCallback((patch: Partial<InputConfig>) => {
+    setInputConfigState((previous) => {
+      const next = { ...previous, ...patch };
+      inputConfigRef.current = next;
+      void saveInputConfig(next);
+      return next;
+    });
+  }, []);
+
+  const updateInputBinding = useCallback(
+    (note: NoteId, quality: KeyQuality, patch: Partial<PadInputBinding>) => {
+      setInputConfigState((previous) => {
+        const target = previous.bindings.find(
+          (binding) => binding.note === note && binding.quality === quality
+        );
+        if (!target) return previous;
+
+        const keyboardCode =
+          patch.keyboardCode === undefined ? target.keyboardCode : patch.keyboardCode;
+        const keyboardShift =
+          patch.keyboardShift === undefined ? target.keyboardShift : patch.keyboardShift;
+        const midiNote = patch.midiNote === undefined ? target.midiNote : patch.midiNote;
+        const midiChannel = patch.midiChannel === undefined ? target.midiChannel : patch.midiChannel;
+
+        const bindings = previous.bindings.map((binding) => {
+          if (binding.note === note && binding.quality === quality) {
+            return { ...binding, ...patch };
+          }
+
+          let next = binding;
+          if (
+            keyboardCode !== null &&
+            keyboardCode !== undefined &&
+            binding.keyboardCode === keyboardCode &&
+            binding.keyboardShift === keyboardShift
+          ) {
+            next = { ...next, keyboardCode: null };
+          }
+          if (
+            midiNote !== null &&
+            midiNote !== undefined &&
+            binding.midiNote === midiNote &&
+            (midiChannel === null ||
+              binding.midiChannel === null ||
+              binding.midiChannel === midiChannel)
+          ) {
+            next = { ...next, midiNote: null, midiChannel: null };
+          }
+          return next;
+        });
+
+        const next = { ...previous, bindings };
+        inputConfigRef.current = next;
+        void saveInputConfig(next);
+        return next;
+      });
+    },
+    []
+  );
+
+  const startInputLearning = useCallback(
+    (note: NoteId, quality: KeyQuality, source: InputLearnSource) => {
+      setInputLearning({ note, quality, source });
+    },
+    []
+  );
+
+  const finishInputLearning = useCallback(() => {
+    setInputLearning(null);
+  }, []);
+
+  const refreshMidiInputs = useCallback(async () => {
+    if (!isMidiInputSupported()) {
+      setMidiInputNames([]);
+      setMidiRuntimeStatus(
+        Platform.OS === 'web'
+          ? 'A entrada MIDI está disponível no app desktop Tauri.'
+          : 'Entrada MIDI indisponível nesta compilação do app.'
+      );
+      return;
+    }
+
+    setMidiRuntimeStatus('Procurando controladores MIDI...');
+    try {
+      const result = await listMidiInputs();
+      setMidiInputNames(result.names);
+      setMidiRuntimeStatus(
+        result.warning
+          ? `Bluetooth MIDI: ${result.warning}`
+          : result.names.length > 0
+            ? `${result.names.length} entrada(s) MIDI encontrada(s).`
+            : 'Nenhum controlador MIDI encontrado.'
+      );
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      setMidiRuntimeStatus(`Falha ao listar controladores MIDI: ${message}`);
+    }
+  }, []);
+
+  if (padEngineRef.current == null) {
     padEngineRef.current = new PadEngine((snap) => setEngineState(snap));
   }
-  if (!clipEngineRef.current) {
+  if (clipEngineRef.current == null) {
     clipEngineRef.current = new ClipEngine((ids) => setActiveClipIds(ids));
   }
-  if (!loopEngineRef.current) {
+  if (loopEngineRef.current == null) {
+    // Its callbacks read engine refs only after construction, never during render.
+    // eslint-disable-next-line react-hooks/refs
     loopEngineRef.current = new LoopEngine(DEFAULT_LOOP_SETTINGS, DEFAULT_SEQUENCER_CONFIG, {
       onBeat: (info) => setBeatInfo(info),
       onArrangerChange: (st) => {
@@ -222,11 +367,7 @@ export const PadsProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setIsLoopRunning(st.isRunning);
         if (!st.isRunning) setBeatInfo(null);
       },
-      onEndFinished: (endedSection) => {
-        if (endedSection === 'end' && sequencerRef.current.endFadesPad) {
-          padEngineRef.current?.fadeOutStop();
-        }
-      },
+      onEndFinished: handleLoopEndFinished,
     });
   }
 
@@ -251,9 +392,20 @@ export const PadsProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setLoopSettingsState(saved.loopSettings);
       setSequencerState(saved.sequencer);
       sequencerRef.current = saved.sequencer;
+      setInputConfigState(saved.inputConfig);
+      inputConfigRef.current = saved.inputConfig;
       setNotationState(saved.notation);
       setSetlistsState(saved.setlists);
-      setActiveSetlistIdState(saved.activeSetlistId);
+      const activeSetlistExists =
+        saved.activeSetlistId &&
+        saved.setlists.some((setlist) => setlist.id === saved.activeSetlistId);
+      const resolvedSetlistId = activeSetlistExists
+        ? saved.activeSetlistId
+        : saved.setlists[0]?.id ?? '';
+      setActiveSetlistIdState(resolvedSetlistId);
+      if (resolvedSetlistId !== saved.activeSetlistId) {
+        void saveActiveSetlistId(resolvedSetlistId);
+      }
       setOnboardingDone(saved.onboardingDone);
 
       const initialEffective = saved.soloKitId
@@ -277,7 +429,6 @@ export const PadsProvider: React.FC<{ children: React.ReactNode }> = ({ children
       padEngineRef.current?.setNotation(saved.notation);
       loopEngineRef.current?.updateSettings(saved.loopSettings);
       loopEngineRef.current?.updateSequencer(saved.sequencer);
-      loopEngineRef.current?.setLoopPackage(getLoopPackage(saved.sequencer.activeLoopPackageId));
       setReady(true);
     });
     return () => {
@@ -300,17 +451,14 @@ export const PadsProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const kit = getDrumKitPackage(sequencer.activeDrumKitPackageId);
 
     if (!kit) {
-      loopEngineRef.current?.setDrumKitEngine(null);
-      drumKitEngineRef.current?.dispose();
+      const previousEngine = drumKitEngineRef.current;
       drumKitEngineRef.current = null;
+      loopEngineRef.current?.setDrumKitEngine(null);
+      previousEngine?.dispose();
       return () => {
         active = false;
       };
     }
-
-    loopEngineRef.current?.setDrumKitEngine(null);
-    drumKitEngineRef.current?.dispose();
-    drumKitEngineRef.current = null;
 
     const engine = new DrumKitEngine();
     void engine.load(kit).then(() => {
@@ -319,7 +467,9 @@ export const PadsProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return;
       }
       loopEngineRef.current?.setDrumKitEngine(engine);
+      const previousEngine = drumKitEngineRef.current;
       drumKitEngineRef.current = engine;
+      if (previousEngine !== engine) previousEngine?.dispose();
     }).catch((error: unknown) => {
       engine.dispose();
       if (active) {
@@ -401,14 +551,78 @@ export const PadsProvider: React.FC<{ children: React.ReactNode }> = ({ children
     void saveNotation(n);
   }, []);
 
-  const fireSequenceWithOptionalTab = useCallback(() => {
+  const triggerAudioClipAtNextBar = useCallback((clip: AudioClipItem) => {
     void padEngineRef.current?.configureAudioMode(envelopeRef.current.mixWithOthers);
-    loopEngineRef.current?.startSequence();
+    const engine = loopEngineRef.current;
+    if (engine?.isRunning()) {
+      engine.scheduleAtNextBar(() => clipEngineRef.current?.trigger(clip));
+    } else {
+      clipEngineRef.current?.trigger(clip);
+    }
+  }, []);
+
+  const setLoopSectionVariant = useCallback(
+    (section: ArrangerSectionId, variant: string) => {
+      loopEngineRef.current?.setLoopSectionVariant(section, variant);
+      setSequencerState((prev) => {
+        const next = {
+          ...prev,
+          loopSectionVariants: {
+            ...prev.loopSectionVariants,
+            [section]: variant,
+          },
+        };
+        sequencerRef.current = next;
+        loopEngineRef.current?.updateSequencer(next);
+        void saveSequencer(next);
+        return next;
+      });
+    },
+    []
+  );
+
+  const triggerSectionAtNextBar = useCallback(
+    (section: ArrangerSectionId, variant?: string) => {
+      void padEngineRef.current?.configureAudioMode(envelopeRef.current.mixWithOthers);
+      if (variant) setLoopSectionVariant(section, variant);
+      loopEngineRef.current?.triggerSectionAtNextBar(section);
+    },
+    [setLoopSectionVariant]
+  );
+
+  const triggerLinkedIntro = useCallback(
+    (section: ArrangerSectionId, clip?: AudioClipItem, variant?: string) => {
+      void padEngineRef.current?.configureAudioMode(envelopeRef.current.mixWithOthers);
+      if (variant) setLoopSectionVariant(section, variant);
+      const engine = loopEngineRef.current;
+      if (engine?.isRunning()) {
+        engine.triggerSectionAtNextBar(section);
+        if (clip) {
+          engine.scheduleAtNextBar(() => clipEngineRef.current?.trigger(clip));
+        }
+        return;
+      }
+
+      if (clip) clipEngineRef.current?.trigger(clip);
+      engine?.triggerSection(section);
+    },
+    [setLoopSectionVariant]
+  );
+
+  const fireSequenceWithOptionalTab = useCallback((song?: SetlistSong) => {
+    void padEngineRef.current?.configureAudioMode(envelopeRef.current.mixWithOthers);
+    const songToStart = song ?? activeSong;
+    if (songToStart?.introMode === 'linked') {
+      const clip = audioClips.find((item) => item.id === songToStart.introClipId);
+      triggerLinkedIntro(songToStart.linkedSection ?? 'intro', clip, songToStart.linkedVariant);
+    } else {
+      loopEngineRef.current?.startSequence();
+    }
     const target = resolveTargetTab(sequencerRef.current.targetTabOnSync);
     if (target) {
       setActiveTab(target);
     }
-  }, []);
+  }, [activeSong, audioClips, triggerLinkedIntro]);
 
   const startLoop = useCallback(() => {
     clearSyncCountdown();
@@ -450,38 +664,11 @@ export const PadsProvider: React.FC<{ children: React.ReactNode }> = ({ children
     async (note: NoteId, quality?: KeyQuality) => {
       const q = quality ?? selectedQuality;
       if (quality) setSelectedQualityState(quality);
-      const wasStopped = !padEngineRef.current?.getSnapshot().isPlaying;
 
       void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
       await padEngineRef.current?.playKey(note, q);
-
-      if (
-        wasStopped &&
-        sequencerRef.current.syncStartWithPad &&
-        !loopEngineRef.current?.isRunning()
-      ) {
-        clearSyncCountdown();
-        const delaySec = Math.max(0, Math.round(sequencerRef.current.syncDelaySec ?? 5));
-        if (delaySec === 0) {
-          fireSequenceWithOptionalTab();
-        } else {
-          let remaining = delaySec;
-          setSyncCountdownSec(remaining);
-          syncTimerRef.current = setInterval(() => {
-            remaining -= 1;
-            if (remaining <= 0) {
-              clearSyncCountdown();
-              if (padEngineRef.current?.getSnapshot().isPlaying && !loopEngineRef.current?.isRunning()) {
-                fireSequenceWithOptionalTab();
-              }
-            } else {
-              setSyncCountdownSec(remaining);
-            }
-          }, 1000);
-        }
-      }
     },
-    [clearSyncCountdown, fireSequenceWithOptionalTab, selectedQuality]
+    [selectedQuality]
   );
 
   const setSelectedQuality = useCallback((q: KeyQuality) => {
@@ -506,6 +693,142 @@ export const PadsProvider: React.FC<{ children: React.ReactNode }> = ({ children
     clipEngineRef.current?.stopAll();
   }, [clearSyncCountdown]);
 
+  const midiInputStatus = !inputConfig.midiEnabled
+    ? 'Entrada MIDI desativada.'
+    : !isMidiInputSupported()
+      ? 'MIDI disponível no app desktop Tauri e no app Android.'
+      : !inputConfig.midiDeviceName && !midiRuntimeStatus.startsWith('Bluetooth MIDI:')
+        ? 'Selecione um controlador MIDI para conectar.'
+        : midiRuntimeStatus;
+
+  useEffect(() => {
+    inputConfigRef.current = inputConfig;
+  }, [inputConfig]);
+
+  useEffect(() => {
+    inputLearningRef.current = inputLearning;
+  }, [inputLearning]);
+
+  useEffect(() => {
+    playKeyRef.current = playKey;
+  }, [playKey]);
+
+  useEffect(() => {
+    fadeOutStopRef.current = fadeOutStop;
+  }, [fadeOutStop]);
+
+  useEffect(() => {
+    if (!inputConfig.midiEnabled || !isMidiInputSupported()) return;
+    if (!inputConfig.midiDeviceName) {
+      return;
+    }
+
+    let active = true;
+    let disconnect = () => {};
+    void connectMidiInput(inputConfig.midiDeviceName, (message: DesktopMidiMessage) => {
+      const learning = inputLearningRef.current;
+      if (learning) {
+        if (learning.source === 'midi') {
+          updateInputBinding(learning.note, learning.quality, {
+            midiNote: message.note,
+            midiChannel: message.channel,
+          });
+          finishInputLearning();
+          setMidiRuntimeStatus(`MIDI ${message.note} aprendido para ${learning.note}.`);
+        }
+        return;
+      }
+
+      const binding = inputConfigRef.current.bindings.find(
+        (item) =>
+          item.midiNote === message.note &&
+          (item.midiChannel === null || item.midiChannel === message.channel)
+      );
+      if (binding) void playKeyRef.current(binding.note, binding.quality);
+    })
+      .then((stop) => {
+        if (!active) {
+          stop();
+          return;
+        }
+        disconnect = stop;
+        setMidiRuntimeStatus(`Conectado: ${inputConfig.midiDeviceName}`);
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
+        const message = error instanceof Error ? error.message : String(error);
+        setMidiRuntimeStatus(`Falha na conexão MIDI: ${message}`);
+      });
+
+    return () => {
+      active = false;
+      disconnect();
+    };
+  }, [
+    finishInputLearning,
+    inputConfig.midiDeviceName,
+    inputConfig.midiEnabled,
+    updateInputBinding,
+  ]);
+
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
+      ) {
+        return;
+      }
+
+      const learning = inputLearningRef.current;
+      if (learning) {
+        if (learning.source !== 'keyboard') return;
+        if (event.code === 'Escape') {
+          event.preventDefault();
+          finishInputLearning();
+          return;
+        }
+        if (
+          ['ShiftLeft', 'ShiftRight', 'ControlLeft', 'ControlRight', 'AltLeft', 'AltRight', 'MetaLeft', 'MetaRight'].includes(event.code)
+        ) {
+          return;
+        }
+        event.preventDefault();
+        updateInputBinding(learning.note, learning.quality, {
+          keyboardCode: event.code,
+          keyboardShift: event.shiftKey,
+        });
+        finishInputLearning();
+        return;
+      }
+
+      const config = inputConfigRef.current;
+      if (!config.keyboardEnabled || event.repeat) return;
+      const binding = config.bindings.find(
+        (item) => item.keyboardCode === event.code && item.keyboardShift === event.shiftKey
+      );
+      if (!binding) return;
+
+      event.preventDefault();
+      const current = padEngineRef.current?.getSnapshot();
+      if (
+        current?.isPlaying &&
+        current.activeNote === binding.note &&
+        current.activeQuality === binding.quality
+      ) {
+        fadeOutStopRef.current();
+      } else {
+        void playKeyRef.current(binding.note, binding.quality);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [finishInputLearning, updateInputBinding]);
+
   const activateSingleKit = useCallback(
     (kitId: string) => {
       setSoloKitId(kitId);
@@ -527,7 +850,6 @@ export const PadsProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const next = { ...prev, ...patch };
       sequencerRef.current = next;
       loopEngineRef.current?.updateSequencer(next);
-      loopEngineRef.current?.setLoopPackage(getLoopPackage(next.activeLoopPackageId));
       void saveSequencer(next);
       return next;
     });
@@ -620,26 +942,37 @@ export const PadsProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const createSetlist = useCallback(
     (name: string) => {
-      const id = `set-${Date.now()}`;
-      updateSetlists((prev) => [...prev, { id, name: name.trim() || 'Novo Repertório', songs: [] }]);
+      const cleanName = name.trim();
+      if (!cleanName) return;
+      const id = `set-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      updateSetlists((prev) => [...prev, { id, name: cleanName, songs: [] }]);
       setActiveSetlistId(id);
+      setActiveSongId(null);
     },
     [setActiveSetlistId, updateSetlists]
   );
 
   const deleteSetlist = useCallback(
     (id: string) => {
-      updateSetlists((prev) => {
-        const filtered = prev.filter((s) => s.id !== id);
-        return filtered;
-      });
+      const filtered = setlists.filter((setlist) => setlist.id !== id);
+      setSetlistsState(filtered);
+      void saveSetlists(filtered);
+
+      if (activeSetlistId === id) {
+        const nextId = filtered[0]?.id ?? '';
+        setActiveSetlistId(nextId);
+        setActiveSongId(null);
+      }
     },
-    [updateSetlists]
+    [activeSetlistId, setActiveSetlistId, setlists]
   );
 
   const addSongToSetlist = useCallback(
     (setlistId: string, song: Omit<SetlistSong, 'id'>) => {
-      const newSong: SetlistSong = { ...song, id: `song-${Date.now()}` };
+      const newSong: SetlistSong = {
+        ...song,
+        id: `song-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      };
       updateSetlists((prev) =>
         prev.map((s) => (s.id === setlistId ? { ...s, songs: [...s.songs, newSong] } : s))
       );
@@ -696,7 +1029,6 @@ export const PadsProvider: React.FC<{ children: React.ReactNode }> = ({ children
       updateLoopSettings({
         bpm: song.bpm,
         timeSignature: song.timeSignature,
-        ...(song.groove ? { groove: song.groove } : {}),
       });
       if (song.kitId) {
         // Kit único salvo na música
@@ -758,6 +1090,15 @@ export const PadsProvider: React.FC<{ children: React.ReactNode }> = ({ children
     envelope,
     loopSettings,
     sequencer,
+    inputConfig,
+    inputLearning,
+    midiInputNames,
+    midiInputStatus,
+    updateInputConfig,
+    updateInputBinding,
+    startInputLearning,
+    finishInputLearning,
+    refreshMidiInputs,
     audioClips,
     activeClipIds,
     notation,
@@ -793,6 +1134,9 @@ export const PadsProvider: React.FC<{ children: React.ReactNode }> = ({ children
     addAudioClip,
     removeAudioClip,
     toggleAudioClip,
+    triggerAudioClipAtNextBar,
+    triggerSectionAtNextBar,
+    triggerLinkedIntro,
     updateAudioClip,
     setActiveSetlistId,
     createSetlist,

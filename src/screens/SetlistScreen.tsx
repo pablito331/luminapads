@@ -14,15 +14,36 @@ import {
 import { NOTES, formatNoteLabel, getNoteAccent } from '../constants/notes';
 import { THEME } from '../constants/theme';
 import { usePads } from '../context/PadsContext';
-import type { KeyQuality, NoteId, SetlistSong, TimeSignatureId } from '../types/audio';
+import { LOOP_PACKAGES } from '../data/loopPackages';
+import type {
+  ArrangerSectionId,
+  KeyQuality,
+  NoteId,
+  SetlistIntroMode,
+  SetlistSoloAction,
+  SetlistSong,
+  TimeSignatureId,
+} from '../types/audio';
 
 const TIME_SIGS: TimeSignatureId[] = ['4/4', '3/4', '6/8', '2/4'];
+const ARRANGER_SECTIONS: { id: ArrangerSectionId; label: string }[] = [
+  { id: 'intro', label: 'Intro' },
+  { id: 'fill', label: 'Fill' },
+  { id: 'fill2', label: 'Fill 2' },
+  { id: 'mainA', label: 'Main A' },
+  { id: 'mainB', label: 'Main B' },
+  { id: 'mainC', label: 'Main C' },
+  { id: 'mainD', label: 'Main D' },
+  { id: 'end', label: 'Final' },
+];
 
 type KitMode = 'solo' | 'layers';
+type SoloActionMode = 'audio' | 'section';
 
 export const SetlistScreen: React.FC = () => {
   const {
     kits,
+    audioClips,
     setlists,
     activeSetlistId,
     activeSongId,
@@ -30,6 +51,7 @@ export const SetlistScreen: React.FC = () => {
     layers,
     soloKitId,
     loopSettings,
+    sequencer,
     setActiveSetlistId,
     createSetlist,
     deleteSetlist,
@@ -44,6 +66,16 @@ export const SetlistScreen: React.FC = () => {
     () => setlists.find((s) => s.id === activeSetlistId) ?? setlists[0],
     [setlists, activeSetlistId]
   );
+  const activeLoopPackage = useMemo(
+    () => LOOP_PACKAGES.find((item) => item.id === sequencer.activeLoopPackageId),
+    [sequencer.activeLoopPackageId]
+  );
+  const getSectionVariants = (section: ArrangerSectionId) => {
+    const packageSection = section === 'fill2' ? 'fill' : section;
+    return activeLoopPackage?.sections
+      .filter((item) => item.section === packageSection)
+      .map((item) => item.variant) ?? [];
+  };
 
   // New Setlist modal
   const [newSetModal, setNewSetModal] = useState(false);
@@ -62,6 +94,14 @@ export const SetlistScreen: React.FC = () => {
   const [kitMode, setKitMode] = useState<KitMode>('solo');
   const [selectedKitId, setSelectedKitId] = useState<string>('worship-pads');
   const [saveLayersState, setSaveLayersState] = useState(false);
+  const [introClipId, setIntroClipId] = useState('');
+  const [introMode, setIntroMode] = useState<SetlistIntroMode>('one-shot');
+  const [linkedSection, setLinkedSection] = useState<ArrangerSectionId>('intro');
+  const [linkedVariant, setLinkedVariant] = useState('A');
+  const [soloActionMode, setSoloActionMode] = useState<SoloActionMode>('audio');
+  const [soloClipId, setSoloClipId] = useState('');
+  const [soloSection, setSoloSection] = useState<ArrangerSectionId>('mainA');
+  const [soloSectionVariant, setSoloSectionVariant] = useState('A');
 
   const openAddSong = () => {
     setEditingSong(null);
@@ -71,6 +111,14 @@ export const SetlistScreen: React.FC = () => {
     setQuality('major');
     setBpmText(String(loopSettings.bpm));
     setTimeSig(loopSettings.timeSignature);
+    setIntroClipId('');
+    setIntroMode('one-shot');
+    setLinkedSection('intro');
+    setLinkedVariant(sequencer.loopSectionVariants?.intro ?? 'A');
+    setSoloActionMode('audio');
+    setSoloClipId('');
+    setSoloSection('mainA');
+    setSoloSectionVariant(sequencer.loopSectionVariants?.mainA ?? 'A');
     // Default to current state
     if (soloKitId) {
       setKitMode('solo');
@@ -92,6 +140,28 @@ export const SetlistScreen: React.FC = () => {
     setQuality(song.quality);
     setBpmText(String(song.bpm));
     setTimeSig(song.timeSignature);
+    setIntroClipId(song.introClipId ?? '');
+    setIntroMode(song.introMode ?? 'one-shot');
+    const songLinkedSection = song.linkedSection ?? 'intro';
+    setLinkedSection(songLinkedSection);
+    setLinkedVariant(
+      song.linkedVariant ?? sequencer.loopSectionVariants?.[songLinkedSection] ?? 'A'
+    );
+    if (song.soloAction?.type === 'section') {
+      setSoloActionMode('section');
+      setSoloSection(song.soloAction.section);
+      setSoloSectionVariant(
+        song.soloAction.variant ??
+          sequencer.loopSectionVariants?.[song.soloAction.section] ??
+          'A'
+      );
+      setSoloClipId('');
+    } else {
+      setSoloActionMode('audio');
+      setSoloClipId(song.soloAction?.clipId ?? '');
+      setSoloSection('mainA');
+      setSoloSectionVariant(sequencer.loopSectionVariants?.mainA ?? 'A');
+    }
     if (song.kitId) {
       setKitMode('solo');
       setSelectedKitId(song.kitId);
@@ -118,6 +188,12 @@ export const SetlistScreen: React.FC = () => {
       kitMode === 'layers' && saveLayersState
         ? layers.map((l) => ({ ...l }))
         : undefined;
+    const soloAction: SetlistSoloAction | undefined =
+      soloActionMode === 'section'
+        ? { type: 'section', section: soloSection, variant: soloSectionVariant || undefined }
+        : soloClipId
+          ? { type: 'audio', clipId: soloClipId }
+          : undefined;
 
     if (editingSong) {
       updateSongInSetlist(activeSetlist.id, {
@@ -130,6 +206,11 @@ export const SetlistScreen: React.FC = () => {
         timeSignature: timeSig,
         kitId,
         layers: snapshotLayers,
+        introClipId: introClipId || undefined,
+        introMode,
+        linkedSection,
+        linkedVariant: linkedVariant || undefined,
+        soloAction,
       });
     } else {
       addSongToSetlist(activeSetlist.id, {
@@ -139,9 +220,13 @@ export const SetlistScreen: React.FC = () => {
         quality,
         bpm: parsedBpm,
         timeSignature: timeSig,
-        groove: loopSettings.groove,
         kitId,
         layers: snapshotLayers,
+        introClipId: introClipId || undefined,
+        introMode,
+        linkedSection,
+        linkedVariant: linkedVariant || undefined,
+        soloAction,
       });
     }
     setSongModal(false);
@@ -305,13 +390,30 @@ export const SetlistScreen: React.FC = () => {
               placeholderTextColor={THEME.textDim}
               value={newSetName}
               onChangeText={setNewSetName}
+              maxLength={60}
+              autoFocus
+              returnKeyType="done"
+              onSubmitEditing={() => {
+                const cleanName = newSetName.trim();
+                if (!cleanName) return;
+                createSetlist(cleanName);
+                setNewSetName('');
+                setNewSetModal(false);
+              }}
             />
             <View style={styles.modalBtns}>
-              <TouchableOpacity style={styles.cancelBtn} onPress={() => setNewSetModal(false)}>
+              <TouchableOpacity
+                style={styles.cancelBtn}
+                onPress={() => {
+                  setNewSetName('');
+                  setNewSetModal(false);
+                }}
+              >
                 <Text style={styles.cancelText}>Cancelar</Text>
               </TouchableOpacity>
               <TouchableOpacity
-                style={styles.confirmBtn}
+                style={[styles.confirmBtn, !newSetName.trim() && styles.confirmBtnDisabled]}
+                disabled={!newSetName.trim()}
                 onPress={() => {
                   createSetlist(newSetName);
                   setNewSetName('');
@@ -510,6 +612,179 @@ export const SetlistScreen: React.FC = () => {
                 </View>
               )}
 
+              <Text style={[styles.fieldLabel, { marginTop: 16 }]}>Slot 1 · Intro</Text>
+              <Text style={styles.slotHelp}>
+                Com o sequenciador tocando, o disparo manual entra na próxima cabeça de compasso;
+                parado, começa imediatamente. Linkado inicia junto com a seção escolhida. Use o BPM
+                da música como referência para o áudio.
+              </Text>
+              <View style={styles.kitModeRow}>
+                {([
+                  ['one-shot', 'Disparo manual'],
+                  ['linked', 'Linkado'],
+                ] as const).map(([mode, label]) => {
+                  const selected = introMode === mode;
+                  return (
+                    <TouchableOpacity
+                      key={mode}
+                      style={[styles.kitModeBtn, selected && styles.kitModeBtnActive]}
+                      onPress={() => setIntroMode(mode)}
+                    >
+                      <Text style={[styles.kitModeTxt, selected && { color: '#080A0F' }]}>
+                        {label}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+              <Text style={styles.fieldLabel}>Áudio da intro (opcional)</Text>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.slotOptions}>
+                <TouchableOpacity
+                  style={[styles.slotOption, !introClipId && styles.slotOptionActive]}
+                  onPress={() => setIntroClipId('')}
+                >
+                  <Text style={styles.slotOptionText}>Sem áudio</Text>
+                </TouchableOpacity>
+                {audioClips.map((clip) => (
+                  <TouchableOpacity
+                    key={clip.id}
+                    style={[styles.slotOption, introClipId === clip.id && styles.slotOptionActive]}
+                    onPress={() => setIntroClipId(clip.id)}
+                  >
+                    <Text style={styles.slotOptionText} numberOfLines={1}>{clip.name}</Text>
+                  </TouchableOpacity>
+                ))}
+              </ScrollView>
+              {introMode === 'linked' && (
+                <>
+                  <Text style={styles.fieldLabel}>Seção que começa junto</Text>
+                  <View style={styles.sectionOptions}>
+                    {ARRANGER_SECTIONS.filter((section) => section.id !== 'end').map((section) => (
+                      <TouchableOpacity
+                        key={section.id}
+                        style={[
+                          styles.slotOption,
+                          linkedSection === section.id && styles.slotOptionActive,
+                        ]}
+                        onPress={() => {
+                          setLinkedSection(section.id);
+                          setLinkedVariant(
+                            getSectionVariants(section.id)[0] ??
+                              sequencer.loopSectionVariants?.[section.id] ??
+                              'A'
+                          );
+                        }}
+                      >
+                        <Text style={styles.slotOptionText}>{section.label}</Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                  {getSectionVariants(linkedSection).length > 1 && (
+                    <>
+                      <Text style={styles.fieldLabel}>Variação</Text>
+                      <View style={styles.sectionOptions}>
+                        {getSectionVariants(linkedSection).map((variant) => (
+                          <TouchableOpacity
+                            key={variant}
+                            style={[
+                              styles.slotOption,
+                              linkedVariant === variant && styles.slotOptionActive,
+                            ]}
+                            onPress={() => setLinkedVariant(variant)}
+                          >
+                            <Text style={styles.slotOptionText}>{variant}</Text>
+                          </TouchableOpacity>
+                        ))}
+                      </View>
+                    </>
+                  )}
+                </>
+              )}
+
+              <Text style={[styles.fieldLabel, { marginTop: 14 }]}>Slot 2 · Solo</Text>
+              <View style={styles.kitModeRow}>
+                {([
+                  ['audio', 'Áudio'],
+                  ['section', 'Seção do sequenciador'],
+                ] as const).map(([mode, label]) => {
+                  const selected = soloActionMode === mode;
+                  return (
+                    <TouchableOpacity
+                      key={mode}
+                      style={[styles.kitModeBtn, selected && styles.kitModeBtnActive]}
+                      onPress={() => setSoloActionMode(mode)}
+                    >
+                      <Text style={[styles.kitModeTxt, selected && { color: '#080A0F' }]}>
+                        {label}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+              {soloActionMode === 'audio' ? (
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.slotOptions}>
+                  <TouchableOpacity
+                    style={[styles.slotOption, !soloClipId && styles.slotOptionActive]}
+                    onPress={() => setSoloClipId('')}
+                  >
+                    <Text style={styles.slotOptionText}>Sem áudio</Text>
+                  </TouchableOpacity>
+                  {audioClips.map((clip) => (
+                    <TouchableOpacity
+                      key={clip.id}
+                      style={[styles.slotOption, soloClipId === clip.id && styles.slotOptionActive]}
+                      onPress={() => setSoloClipId(clip.id)}
+                    >
+                      <Text style={styles.slotOptionText} numberOfLines={1}>{clip.name}</Text>
+                    </TouchableOpacity>
+                  ))}
+                </ScrollView>
+              ) : (
+                <>
+                  <Text style={styles.fieldLabel}>Seção para disparar</Text>
+                  <View style={styles.sectionOptions}>
+                    {ARRANGER_SECTIONS.map((section) => (
+                      <TouchableOpacity
+                        key={section.id}
+                        style={[
+                          styles.slotOption,
+                          soloSection === section.id && styles.slotOptionActive,
+                        ]}
+                        onPress={() => {
+                          setSoloSection(section.id);
+                          setSoloSectionVariant(
+                            getSectionVariants(section.id)[0] ??
+                              sequencer.loopSectionVariants?.[section.id] ??
+                              'A'
+                          );
+                        }}
+                      >
+                        <Text style={styles.slotOptionText}>{section.label}</Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                  {getSectionVariants(soloSection).length > 1 && (
+                    <>
+                      <Text style={styles.fieldLabel}>Variação</Text>
+                      <View style={styles.sectionOptions}>
+                        {getSectionVariants(soloSection).map((variant) => (
+                          <TouchableOpacity
+                            key={variant}
+                            style={[
+                              styles.slotOption,
+                              soloSectionVariant === variant && styles.slotOptionActive,
+                            ]}
+                            onPress={() => setSoloSectionVariant(variant)}
+                          >
+                            <Text style={styles.slotOptionText}>{variant}</Text>
+                          </TouchableOpacity>
+                        ))}
+                      </View>
+                    </>
+                  )}
+                </>
+              )}
+
               <View style={styles.modalBtns}>
                 <TouchableOpacity style={styles.cancelBtn} onPress={() => setSongModal(false)}>
                   <Text style={styles.cancelText}>Cancelar</Text>
@@ -696,6 +971,39 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     marginBottom: 5,
     marginTop: 8,
+  },
+  slotHelp: {
+    color: THEME.textDim,
+    fontSize: 11,
+    lineHeight: 16,
+    marginBottom: 8,
+  },
+  slotOptions: {
+    gap: 7,
+    paddingBottom: 4,
+  },
+  sectionOptions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 7,
+  },
+  slotOption: {
+    maxWidth: 170,
+    paddingHorizontal: 11,
+    paddingVertical: 8,
+    borderRadius: 9,
+    backgroundColor: THEME.surfaceElevated,
+    borderWidth: 1,
+    borderColor: THEME.border,
+  },
+  slotOptionActive: {
+    borderColor: THEME.cyan,
+    backgroundColor: `${THEME.cyan}24`,
+  },
+  slotOptionText: {
+    color: THEME.text,
+    fontSize: 11,
+    fontWeight: '700',
   },
   input: {
     backgroundColor: THEME.surfaceElevated,
@@ -898,6 +1206,9 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     backgroundColor: THEME.primary,
     alignItems: 'center',
+  },
+  confirmBtnDisabled: {
+    backgroundColor: THEME.border,
   },
   confirmText: {
     color: '#080A0F',

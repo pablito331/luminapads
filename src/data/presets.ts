@@ -56,7 +56,7 @@ export const DEFAULT_LOOP_SETTINGS: LoopSettings = {
   bpm: 72,
   timeSignature: '4/4',
   subdivision: false,
-  groove: 'worship-full',
+  metronomeEnabled: true,
   clickVolume: 0.45,
   grooveVolume: 0.8,
 };
@@ -66,10 +66,19 @@ export const DEFAULT_SEQUENCER_CONFIG: SequencerConfig = {
   syncDelaySec: 5,
   targetTabOnSync: 'dual',
   endFadesPad: false,
-  fillTarget: 'alternate',
-  drumKitId: 'worship-acoustic',
+  fillVariantTargets: {},
   activeLoopPackageId: null,
   activeDrumKitPackageId: null,
+  loopSectionVariants: {
+    intro: 'A',
+    mainA: 'A',
+    mainB: 'B',
+    mainC: 'C',
+    mainD: 'D',
+    fill: 'AA',
+    fill2: 'BB',
+    end: 'A',
+  },
   customMidiPatterns: {},
   steps: [
     { id: 'seq-1', section: 'intro', bars: 1 },
@@ -79,12 +88,6 @@ export const DEFAULT_SEQUENCER_CONFIG: SequencerConfig = {
     { id: 'seq-5', section: 'end', bars: 1, stopAfter: true },
   ],
 };
-
-export const DRUM_KITS: { id: SequencerConfig['drumKitId']; name: string; desc: string }[] = [
-  { id: 'worship-acoustic', name: 'Worship Acústico', desc: 'Bumbo, caixa, aro, shaker e pratos equilibrados' },
-  { id: 'cajon-organic', name: 'Cajón & Orgânico', desc: 'Percussão leve com aro/cajón e meia-lua' },
-  { id: 'electronic-ambient', name: 'Ambient Electronic', desc: 'Sub kick profundo e pulso minimalista' },
-];
 
 export const SEQUENCER_TEMPLATES: { id: string; name: string; desc: string; steps: SequencerConfig['steps'] }[] = [
   {

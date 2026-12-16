@@ -33,7 +33,7 @@ const STEPS: Step[] = [
     icon: 'albums-outline',
     iconColor: THEME.cyan,
     title: 'Dual — Pad + Ritmo juntos',
-    body: 'A aba Dual combina o teclado de pads com o controle de ritmo (loops e sequenciador) numa tela só. Ideal para usar durante a pregação.',
+    body: 'A aba Ao vivo reúne os pads e os controles essenciais numa tela compacta para uso durante a pregação.',
   },
   {
     icon: 'options-outline',
@@ -44,8 +44,8 @@ const STEPS: Step[] = [
   {
     icon: 'pulse-outline',
     iconColor: THEME.emerald,
-    title: 'Loops — Click e Groove',
-    body: 'A aba Loops controla o metrônomo e os grooves de bateria. Você pode sincronizar o loop para iniciar automaticamente quando tocar o pad.',
+    title: 'Loops — Ritmos e metrônomo',
+    body: 'Escolha um pacote de ritmos, ajuste suas seções e variações, e controle o metrônomo separadamente. Você pode sincronizar os loops com os pads.',
   },
   {
     icon: 'list-outline',

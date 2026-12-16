@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { PanResponder, StyleSheet, View } from 'react-native';
 import { THEME } from '../constants/theme';
 
@@ -24,37 +24,46 @@ export const RangeSlider: React.FC<RangeSliderProps> = ({
   const [width, setWidth] = useState(200);
   const widthRef = useRef(200);
   const startRatioRef = useRef(0);
+  const configRef = useRef({ min, max, step, disabled, onChange });
+  const [panHandlers, setPanHandlers] = useState<
+    ReturnType<typeof PanResponder.create>['panHandlers'] | null
+  >(null);
+
+  useEffect(() => {
+    configRef.current = { min, max, step, disabled, onChange };
+  }, [min, max, step, disabled, onChange]);
 
   const clampedRatio = Math.max(0, Math.min(1, (value - min) / (max - min || 1)));
 
-  const emitFromRatio = (ratio: number) => {
+  const emitFromRatio = useCallback((ratio: number) => {
+    const config = configRef.current;
+    if (config.disabled) return;
     const r = Math.max(0, Math.min(1, ratio));
-    const raw = min + r * (max - min);
-    const snapped = Math.round(raw / step) * step;
-    const fixed = Number(Math.max(min, Math.min(max, snapped)).toFixed(4));
-    onChange(fixed);
-  };
+    const raw = config.min + r * (config.max - config.min);
+    const snapped = Math.round(raw / config.step) * config.step;
+    const fixed = Number(Math.max(config.min, Math.min(config.max, snapped)).toFixed(4));
+    config.onChange(fixed);
+  }, []);
 
-  const panResponder = useMemo(
-    () =>
-      PanResponder.create({
-        onStartShouldSetPanResponder: () => !disabled,
-        onMoveShouldSetPanResponder: () => !disabled,
-        onPanResponderGrant: (evt) => {
-          if (disabled) return;
-          const x = evt.nativeEvent.locationX;
-          const r = x / Math.max(1, widthRef.current);
-          startRatioRef.current = Math.max(0, Math.min(1, r));
-          emitFromRatio(startRatioRef.current);
-        },
-        onPanResponderMove: (_evt, gesture) => {
-          if (disabled) return;
-          const r = startRatioRef.current + gesture.dx / Math.max(1, widthRef.current);
-          emitFromRatio(r);
-        },
-      }),
-    [disabled, min, max, step, onChange]
-  );
+  useEffect(() => {
+    const panResponder = PanResponder.create({
+      onStartShouldSetPanResponder: () => !configRef.current.disabled,
+      onMoveShouldSetPanResponder: () => !configRef.current.disabled,
+      onPanResponderGrant: (evt) => {
+        if (configRef.current.disabled) return;
+        const x = evt.nativeEvent.locationX;
+        const r = x / Math.max(1, widthRef.current);
+        startRatioRef.current = Math.max(0, Math.min(1, r));
+        emitFromRatio(startRatioRef.current);
+      },
+      onPanResponderMove: (_evt, gesture) => {
+        if (configRef.current.disabled) return;
+        const r = startRatioRef.current + gesture.dx / Math.max(1, widthRef.current);
+        emitFromRatio(r);
+      },
+    });
+    setPanHandlers(panResponder.panHandlers);
+  }, [emitFromRatio]);
 
   return (
     <View
@@ -64,7 +73,7 @@ export const RangeSlider: React.FC<RangeSliderProps> = ({
         widthRef.current = w;
         setWidth(w);
       }}
-      {...panResponder.panHandlers}
+      {...(panHandlers ?? {})}
     >
       <View style={styles.track}>
         <View

@@ -2,7 +2,7 @@
   "expo": {
     "name": "Lumina Pads",
     "slug": "lumina-pads",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -18,6 +18,9 @@
     },
     "android": {
       "package": "com.pablito331.luminapads",
+      "permissions": [
+        "android.permission.REQUEST_INSTALL_PACKAGES"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#090B10",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -35,10 +38,12 @@
           "enableBackgroundPlayback": true,
           "enableBackgroundRecording": false
         }
-      ]
+      ],
+      "./plugins/withLuminaMidi"
     ],
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "output": "single"
     }
   }
 }

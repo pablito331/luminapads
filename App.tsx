@@ -1,28 +1,96 @@
 import { Ionicons } from '@expo/vector-icons';
-import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View, ActivityIndicator } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Alert, Platform, StyleSheet, Text, TouchableOpacity, View, ActivityIndicator } from 'react-native';
 import { THEME } from './src/constants/theme';
 import { PadsProvider, usePads, type AppTabId } from './src/context/PadsContext';
 import { OnboardingTour } from './src/components/OnboardingTour';
 import { DualScreen } from './src/screens/DualScreen';
-import { LoopsScreen } from './src/screens/LoopsScreen';
-import { SequencerScreen } from './src/screens/SequencerScreen';
 import { StageScreen } from './src/screens/StageScreen';
 import { StudioScreen } from './src/screens/StudioScreen';
+import type { UpdatesScreenProps } from './src/screens/UpdatesScreen';
+import {
+  checkForAppUpdate,
+  CURRENT_APP_VERSION,
+  downloadAndInstallAppUpdate,
+  type AppUpdate,
+} from './src/services/appUpdates';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 const TABS: { id: AppTabId; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
-  { id: 'dual', label: 'Dual', icon: 'albums-outline' },
+  { id: 'dual', label: 'Ao vivo', icon: 'albums-outline' },
   { id: 'stage', label: 'Pads', icon: 'grid-outline' },
-  { id: 'loops', label: 'Loops', icon: 'pulse-outline' },
-  { id: 'sequencer', label: 'Sequência', icon: 'git-branch-outline' },
   { id: 'studio', label: 'Estúdio', icon: 'options-outline' },
 ];
 
 const AppShell: React.FC = () => {
-  const { ready, activeTab, setActiveTab, engineState, isLoopRunning, syncCountdownSec, onboardingDone, completeOnboarding } =
+  const { ready, activeTab, setActiveTab, engineState, onboardingDone, completeOnboarding } =
     usePads();
+  const [appUpdate, setAppUpdate] = useState<AppUpdate | null>(null);
+  const [updateStatus, setUpdateStatus] = useState<UpdatesScreenProps['status']>('idle');
+  const [updateMessage, setUpdateMessage] = useState('A verificação automática ainda não foi concluída.');
+  const [updateError, setUpdateError] = useState<string | null>(null);
+  const startupCheckStarted = useRef(false);
+
+  const installUpdate = useCallback(async (update: AppUpdate) => {
+    setUpdateStatus('downloading');
+    setUpdateError(null);
+    setUpdateMessage(`Baixando a versão ${update.version} do GitHub...`);
+    try {
+      await downloadAndInstallAppUpdate(update);
+      setUpdateStatus('available');
+      setUpdateMessage('O instalador do Android foi aberto. Conclua ou cancele a instalação na tela do sistema.');
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Não foi possível instalar a atualização.';
+      setUpdateStatus('error');
+      setUpdateError(message);
+      setUpdateMessage('Falha ao baixar ou abrir o instalador.');
+      Alert.alert('Falha na atualização', message);
+    }
+  }, []);
+
+  const checkForUpdates = useCallback(async (promptForDownload: boolean) => {
+    setUpdateStatus('checking');
+    setUpdateError(null);
+    setUpdateMessage('Verificando releases no GitHub...');
+    try {
+      const result = await checkForAppUpdate();
+      if (result.kind === 'update') {
+        setAppUpdate(result.update);
+        setUpdateStatus('available');
+        setUpdateMessage(`A versão ${result.update.version} está disponível no GitHub.`);
+        if (promptForDownload) {
+          Alert.alert(
+            `Lumina Pads ${result.update.version} disponível`,
+            'Deseja baixar o APK do GitHub e abrir o instalador do Android?',
+            [
+              { text: 'Depois', style: 'cancel' },
+              { text: 'Baixar e instalar', onPress: () => void installUpdate(result.update) },
+            ]
+          );
+        }
+      } else if (result.kind === 'no-release') {
+        setAppUpdate(null);
+        setUpdateStatus('no-release');
+        setUpdateMessage('Ainda não há um release publicado no GitHub.');
+      } else {
+        setAppUpdate(null);
+        setUpdateStatus('current');
+        setUpdateMessage('Você já está usando a versão mais recente.');
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Não foi possível verificar atualizações.';
+      setUpdateStatus('error');
+      setUpdateError(message);
+      setUpdateMessage('Falha ao verificar atualizações no GitHub.');
+    }
+  }, [installUpdate]);
+
+  useEffect(() => {
+    if (!ready || Platform.OS !== 'android' || startupCheckStarted.current) return;
+    startupCheckStarted.current = true;
+    void checkForUpdates(true);
+  }, [checkForUpdates, ready]);
 
   if (!ready) {
     return (
@@ -42,9 +110,20 @@ const AppShell: React.FC = () => {
       <View style={styles.content}>
         {activeTab === 'dual' && <DualScreen />}
         {activeTab === 'stage' && <StageScreen />}
-        {activeTab === 'loops' && <LoopsScreen />}
-        {activeTab === 'sequencer' && <SequencerScreen />}
-        {activeTab === 'studio' && <StudioScreen />}
+        {activeTab === 'studio' && (
+          <StudioScreen
+            currentVersion={CURRENT_APP_VERSION}
+            update={appUpdate}
+            status={updateStatus}
+            message={updateMessage}
+            error={updateError}
+            isAndroid={Platform.OS === 'android'}
+            onCheck={() => void checkForUpdates(false)}
+            onInstall={() => {
+              if (appUpdate) void installUpdate(appUpdate);
+            }}
+          />
+        )}
       </View>
 
       <View style={styles.tabBar}>
@@ -52,9 +131,7 @@ const AppShell: React.FC = () => {
           const active = activeTab === tab.id;
           const hasLiveBadge =
             (tab.id === 'stage' && engineState.isPlaying) ||
-            (tab.id === 'loops' && isLoopRunning) ||
-            (tab.id === 'dual' && (engineState.isPlaying || isLoopRunning)) ||
-            (tab.id === 'sequencer' && syncCountdownSec !== null);
+            (tab.id === 'dual' && engineState.isPlaying);
 
           return (
             <TouchableOpacity

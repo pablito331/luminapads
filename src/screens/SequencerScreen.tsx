@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import React from 'react';
+import React, { useRef } from 'react';
 import { ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
 import { RangeSlider } from '../components/RangeSlider';
 import { THEME } from '../constants/theme';
@@ -7,7 +7,6 @@ import { usePads } from '../context/PadsContext';
 import { SEQUENCER_TEMPLATES } from '../data/presets';
 import type {
   ArrangerSectionId,
-  FillTargetMode,
   PadSyncTargetTab,
   SequenceStep,
   TimeSignatureId,
@@ -17,19 +16,15 @@ const SECTION_OPTIONS: { id: ArrangerSectionId; label: string; color: string }[]
   { id: 'intro', label: 'INTRO', color: THEME.purple },
   { id: 'mainA', label: 'MAIN A', color: THEME.cyan },
   { id: 'mainB', label: 'MAIN B', color: THEME.primary },
-  { id: 'fill', label: 'FILL', color: '#FB923C' },
+  { id: 'mainC', label: 'MAIN C', color: '#A78BFA' },
+  { id: 'mainD', label: 'MAIN D', color: '#F472B6' },
+  { id: 'fill', label: 'FILL 1', color: '#FB923C' },
+  { id: 'fill2', label: 'FILL 2', color: '#FBBF24' },
   { id: 'end', label: 'END', color: THEME.danger },
 ];
 
 const BAR_CHOICES = [0, 1, 2, 4, 8];
 const TIME_SIGS: TimeSignatureId[] = ['4/4', '3/4', '6/8', '2/4'];
-
-const FILL_TARGETS: { id: FillTargetMode; label: string }[] = [
-  { id: 'alternate', label: 'Alternar A ↔ B' },
-  { id: 'mainA', label: 'Ir p/ Main A' },
-  { id: 'mainB', label: 'Ir p/ Main B' },
-  { id: 'stay', label: 'Manter atual' },
-];
 
 const TARGET_TABS: { id: PadSyncTargetTab; label: string }[] = [
   { id: 'stay', label: 'Manter aba' },
@@ -53,6 +48,7 @@ export const SequencerScreen: React.FC = () => {
     tapTempo,
     cancelSyncCountdown,
   } = usePads();
+  const stepIdCounter = useRef(0);
 
   const updateStep = (idx: number, patch: Partial<SequenceStep>) => {
     const next = sequencer.steps.map((s, i) => (i === idx ? { ...s, ...patch } : s));
@@ -74,9 +70,16 @@ export const SequencerScreen: React.FC = () => {
   };
 
   const addStep = (section: ArrangerSectionId) => {
-    const defaultBars = section === 'mainA' || section === 'mainB' ? 0 : 1;
+    const defaultBars =
+      section === 'mainA' || section === 'mainB' || section === 'mainC' || section === 'mainD'
+        ? 0
+        : 1;
+    let id = `seq-${stepIdCounter.current++}`;
+    while (sequencer.steps.some((step) => step.id === id)) {
+      id = `seq-${stepIdCounter.current++}`;
+    }
     const newStep: SequenceStep = {
-      id: `seq-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+      id,
       section,
       bars: defaultBars,
       stopAfter: section === 'end',
@@ -89,7 +92,12 @@ export const SequencerScreen: React.FC = () => {
     const curPos = SECTION_OPTIONS.findIndex((o) => o.id === cur);
     const nextSec = SECTION_OPTIONS[(curPos + 1) % SECTION_OPTIONS.length].id;
     const nextBars =
-      nextSec === 'mainA' || nextSec === 'mainB' ? 0 : Math.max(1, sequencer.steps[idx].bars || 1);
+      nextSec === 'mainA' ||
+      nextSec === 'mainB' ||
+      nextSec === 'mainC' ||
+      nextSec === 'mainD'
+        ? 0
+        : Math.max(1, sequencer.steps[idx].bars || 1);
     updateStep(idx, {
       section: nextSec,
       bars: nextBars,
@@ -277,23 +285,6 @@ export const SequencerScreen: React.FC = () => {
             />
           </View>
 
-          <Text style={[styles.cardSubLabel, { marginTop: 14 }]}>Após clicar em FILL (Virada):</Text>
-          <View style={styles.fillRow}>
-            {FILL_TARGETS.map((ft) => {
-              const active = sequencer.fillTarget === ft.id;
-              return (
-                <TouchableOpacity
-                  key={ft.id}
-                  style={[styles.fillChip, active && styles.fillChipActive]}
-                  onPress={() => updateSequencer({ fillTarget: ft.id })}
-                >
-                  <Text style={[styles.fillChipText, active && { color: '#080A0F' }]}>
-                    {ft.label}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })}
-          </View>
         </View>
 
         {/* Sequence Templates */}

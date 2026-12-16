@@ -23,7 +23,6 @@ export const StageScreen: React.FC = () => {
     kits,
     layers,
     envelope,
-    loopSettings,
     notation,
     setlists,
     activeSetlistId,
@@ -37,12 +36,6 @@ export const StageScreen: React.FC = () => {
     panicStop,
     setLayers,
     setEnvelope,
-    isLoopRunning,
-    beatInfo,
-    syncCountdownSec,
-    cancelSyncCountdown,
-    triggerSyncNow,
-    toggleLoop,
     triggerSetlistSong,
     setActiveTab,
   } = usePads();
@@ -150,21 +143,6 @@ export const StageScreen: React.FC = () => {
 
           <View style={styles.topActions}>
             <TouchableOpacity
-              style={[styles.miniBtn, isLoopRunning && styles.miniBtnActive]}
-              onPress={toggleLoop}
-              activeOpacity={0.75}
-            >
-              <Ionicons
-                name={isLoopRunning ? 'pulse' : 'pulse-outline'}
-                size={15}
-                color={isLoopRunning ? '#080A0F' : THEME.text}
-              />
-              <Text style={[styles.miniBtnText, isLoopRunning && { color: '#080A0F' }]}>
-                {loopSettings.bpm}
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
               style={styles.miniBtn}
               onPress={() => setStageLocked(true)}
               activeOpacity={0.75}
@@ -200,20 +178,6 @@ export const StageScreen: React.FC = () => {
                 <Text style={styles.heroSubMeta}>
                   Fade In {envelope.fadeInSec.toFixed(1)}s • X-Fade {envelope.crossfadeSec.toFixed(1)}s
                 </Text>
-                {isLoopRunning && beatInfo && (
-                  <View style={styles.beatStrip}>
-                    {Array.from({ length: beatInfo.beatsPerBar }).map((_, i) => (
-                      <View
-                        key={i}
-                        style={[
-                          styles.beatPip,
-                          beatInfo.beatIndex === i &&
-                            (i === 0 ? styles.beatPipAccent : styles.beatPipActive),
-                        ]}
-                      />
-                    ))}
-                  </View>
-                )}
               </View>
             </View>
           </View>
@@ -242,21 +206,6 @@ export const StageScreen: React.FC = () => {
           </View>
         </LinearGradient>
 
-        {/* Sync Countdown Banner (e.g. 5s after starting pad) */}
-        {syncCountdownSec !== null && (
-          <View style={styles.countdownBar}>
-            <Ionicons name="timer-outline" size={18} color={THEME.primary} />
-            <Text style={styles.countdownText}>
-              Sequenciador inicia em {syncCountdownSec}s...
-            </Text>
-            <TouchableOpacity style={styles.cdNowBtn} onPress={triggerSyncNow}>
-              <Text style={styles.cdNowText}>Agora</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.cdCancelBtn} onPress={cancelSyncCountdown}>
-              <Ionicons name="close" size={16} color={THEME.danger} />
-            </TouchableOpacity>
-          </View>
-        )}
 
         {/* Setlist Stage Stepper */}
         {activeSetlist && activeSetlist.songs.length > 0 && (

@@ -5,6 +5,7 @@ import {
   DEFAULT_LOOP_SETTINGS,
   DEFAULT_SEQUENCER_CONFIG,
 } from '../data/presets';
+import { DEFAULT_INPUT_CONFIG } from '../data/inputDefaults';
 import type {
   AudioClipItem,
   EnvelopeSettings,
@@ -15,6 +16,7 @@ import type {
   SerializedCustomKit,
   Setlist,
 } from '../types/audio';
+import type { InputConfig } from '../types/inputs';
 
 const KEYS = {
   LAYERS: '@lumina_pads/layers_v1',
@@ -28,6 +30,7 @@ const KEYS = {
   AUDIO_CLIPS: '@lumina_pads/audio_clips_v1',
   NOTATION: '@lumina_pads/notation_v1',
   ONBOARDING_DONE: '@lumina_pads/onboarding_done_v1',
+  INPUT_CONFIG: '@lumina_pads/input_config_v1',
 };
 
 export interface PersistedState {
@@ -42,6 +45,7 @@ export interface PersistedState {
   audioClips: AudioClipItem[];
   notation: NotationStyle;
   onboardingDone: boolean;
+  inputConfig: InputConfig;
 }
 
 async function readJson<T>(key: string, fallback: T): Promise<T> {
@@ -75,6 +79,7 @@ export async function loadPersistedState(): Promise<PersistedState> {
     audioClips,
     notation,
     onboardingDone,
+    storedInputConfig,
   ] = await Promise.all([
     readJson<LayerConfig[]>(KEYS.LAYERS, DEFAULT_LAYERS),
     readJson<string | null>(KEYS.SOLO_KIT, null),
@@ -87,20 +92,45 @@ export async function loadPersistedState(): Promise<PersistedState> {
     readJson<AudioClipItem[]>(KEYS.AUDIO_CLIPS, []),
     readJson<NotationStyle>(KEYS.NOTATION, 'sharp'),
     readJson<boolean>(KEYS.ONBOARDING_DONE, false),
+    readJson<Partial<InputConfig>>(KEYS.INPUT_CONFIG, {}),
   ]);
+
+  const inputConfig: InputConfig = {
+    ...DEFAULT_INPUT_CONFIG,
+    ...storedInputConfig,
+    bindings: DEFAULT_INPUT_CONFIG.bindings.map((defaultBinding) => ({
+      ...defaultBinding,
+      ...storedInputConfig.bindings?.find(
+        (binding) =>
+          binding.note === defaultBinding.note && binding.quality === defaultBinding.quality
+      ),
+    })),
+  };
 
   return {
     layers,
     soloKitId,
     envelope,
-    loopSettings,
-    sequencer: { ...DEFAULT_SEQUENCER_CONFIG, ...sequencer },
+    loopSettings: { ...DEFAULT_LOOP_SETTINGS, ...loopSettings },
+    sequencer: {
+      ...DEFAULT_SEQUENCER_CONFIG,
+      ...sequencer,
+      fillVariantTargets: {
+        ...DEFAULT_SEQUENCER_CONFIG.fillVariantTargets,
+        ...sequencer.fillVariantTargets,
+      },
+      loopSectionVariants: {
+        ...DEFAULT_SEQUENCER_CONFIG.loopSectionVariants,
+        ...sequencer.loopSectionVariants,
+      },
+    },
     setlists,
     activeSetlistId: activeSetlistId ?? '',
     customKits,
     audioClips,
     notation,
     onboardingDone,
+    inputConfig,
   };
 }
 
@@ -115,3 +145,4 @@ export const saveActiveSetlistId = (id: string) => writeJson(KEYS.ACTIVE_SETLIST
 export const saveCustomKits = (kits: SerializedCustomKit[]) => writeJson(KEYS.CUSTOM_KITS, kits);
 export const saveNotation = (notation: NotationStyle) => writeJson(KEYS.NOTATION, notation);
 export const saveOnboardingDone = () => writeJson(KEYS.ONBOARDING_DONE, true);
+export const saveInputConfig = (config: InputConfig) => writeJson(KEYS.INPUT_CONFIG, config);

@@ -4,10 +4,12 @@ import { THEME } from '../constants/theme';
 import { KitsScreen } from './KitsScreen';
 import { MixerScreen } from './MixerScreen';
 import { SetlistScreen } from './SetlistScreen';
+import { InputControlsScreen } from './InputControlsScreen';
+import { UpdatesScreen, type UpdatesScreenProps } from './UpdatesScreen';
 
-type SubTab = 'mixer' | 'setlist' | 'kits';
+type SubTab = 'mixer' | 'setlist' | 'kits' | 'inputs' | 'updates';
 
-export const StudioScreen: React.FC = () => {
+export const StudioScreen: React.FC<UpdatesScreenProps> = (updatesProps) => {
   const [sub, setSub] = useState<SubTab>('mixer');
 
   return (
@@ -18,6 +20,8 @@ export const StudioScreen: React.FC = () => {
             { id: 'mixer', label: 'Mixer & Fade' },
             { id: 'setlist', label: 'Setlist' },
             { id: 'kits', label: 'Kits & Importar' },
+            { id: 'inputs', label: 'Controles' },
+            { id: 'updates', label: 'Atualizar' },
           ] as { id: SubTab; label: string }[]
         ).map((item) => {
           const active = sub === item.id;
@@ -37,6 +41,8 @@ export const StudioScreen: React.FC = () => {
         {sub === 'mixer' && <MixerScreen />}
         {sub === 'setlist' && <SetlistScreen />}
         {sub === 'kits' && <KitsScreen />}
+        {sub === 'inputs' && <InputControlsScreen />}
+        {sub === 'updates' && <UpdatesScreen {...updatesProps} />}
       </View>
     </View>
   );

@@ -2,7 +2,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import React, { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { ArrangerDeck } from '../components/ArrangerDeck';
 import { KitPickerSheet } from '../components/KitPickerSheet';
 import { NOTES, formatNoteLabel, getNoteAccent } from '../constants/notes';
 import { THEME } from '../constants/theme';
@@ -14,20 +13,13 @@ export const DualScreen: React.FC = () => {
     kits,
     layers,
     notation,
-    sequencer,
-    audioClips,
-    activeClipIds,
     engineState,
     selectedQuality,
-    syncCountdownSec,
-    cancelSyncCountdown,
-    triggerSyncNow,
     setSelectedQuality,
     setNotation,
     playKey,
     fadeOutStop,
     panicStop,
-    toggleAudioClip,
     setlists,
     activeSetlistId,
     activeSongId,
@@ -105,12 +97,6 @@ export const DualScreen: React.FC = () => {
               </Text>
               <Ionicons name="chevron-down" size={13} color={THEME.textDim} />
             </TouchableOpacity>
-            <Text style={styles.syncHint}>
-              {sequencer.syncStartWithPad
-                ? `Sync ativo: inicia loops após ${sequencer.syncDelaySec}s`
-                : 'Pad e Loop independentes'}
-            </Text>
-
             <View style={styles.miniSwitches}>
               <TouchableOpacity
                 style={[styles.pillSwitch, selectedQuality === 'major' && styles.pillSwitchActive]}
@@ -150,22 +136,6 @@ export const DualScreen: React.FC = () => {
           </View>
         </LinearGradient>
 
-        {/* Live Sync Countdown Banner (e.g. 5s after starting pad) */}
-        {syncCountdownSec !== null && (
-          <View style={styles.countdownBar}>
-            <Ionicons name="timer-outline" size={18} color={THEME.primary} />
-            <Text style={styles.countdownText}>
-              Sequenciador inicia em {syncCountdownSec}s...
-            </Text>
-            <TouchableOpacity style={styles.cdNowBtn} onPress={triggerSyncNow}>
-              <Text style={styles.cdNowText}>Agora</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.cdCancelBtn} onPress={cancelSyncCountdown}>
-              <Ionicons name="close" size={16} color={THEME.danger} />
-            </TouchableOpacity>
-          </View>
-        )}
-
         {/* Compact 4x3 Pad Grid */}
         <View style={styles.padGrid}>
           {NOTES.map((n) => {
@@ -196,41 +166,6 @@ export const DualScreen: React.FC = () => {
             );
           })}
         </View>
-
-        {/* Divider */}
-        <View style={styles.dividerRow}>
-          <View style={styles.dividerLine} />
-          <Text style={styles.dividerText}>CONTROLADOR DE RITMO / LOOPS</Text>
-          <View style={styles.dividerLine} />
-        </View>
-
-        {/* Arranger Deck */}
-        <ArrangerDeck compact />
-
-        {/* Quick One-Shot / Audio Clips Row (if user imported clips) */}
-        {audioClips.length > 0 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.clipRow}>
-            {audioClips.map((clip) => {
-              const playing = activeClipIds.includes(clip.id);
-              return (
-                <TouchableOpacity
-                  key={clip.id}
-                  style={[styles.clipBtn, playing && styles.clipBtnActive]}
-                  onPress={() => toggleAudioClip(clip)}
-                >
-                  <Ionicons
-                    name={playing ? 'stop-circle' : clip.loop ? 'repeat' : 'play-circle-outline'}
-                    size={15}
-                    color={playing ? '#080A0F' : THEME.cyan}
-                  />
-                  <Text style={[styles.clipBtnText, playing && { color: '#080A0F' }]} numberOfLines={1}>
-                    {clip.name}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })}
-          </ScrollView>
-        )}
 
         {/* Quick Setlist Stepper */}
         {activeSetlist && activeSetlist.songs.length > 0 && (
@@ -470,6 +405,44 @@ const styles = StyleSheet.create({
     color: THEME.text,
     fontSize: 11,
     fontWeight: '700',
+  },
+  slotsRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  slotButton: {
+    flex: 1,
+    minWidth: 0,
+    backgroundColor: THEME.surface,
+    borderWidth: 1,
+    borderColor: `${THEME.cyan}88`,
+    borderRadius: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 9,
+    gap: 3,
+  },
+  slotButtonActive: {
+    backgroundColor: THEME.cyan,
+    borderColor: THEME.cyan,
+  },
+  slotButtonDisabled: {
+    borderColor: THEME.border,
+    opacity: 0.65,
+  },
+  slotTitle: {
+    color: THEME.cyan,
+    fontSize: 9,
+    fontWeight: '900',
+    letterSpacing: 0.8,
+  },
+  slotName: {
+    color: THEME.text,
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  slotHint: {
+    color: THEME.textDim,
+    fontSize: 9,
   },
   setBar: {
     flexDirection: 'row',

@@ -1,6 +1,5 @@
 /**
- * Loop packages — 21 packs from NuevoWorshipLatino arranger.
- * Each pack is a self-contained rhythm kit with intro / mainA / mainB / fill / ending sections.
+ * Loop packages — 21 packs from NuevoWorshipLatino, with all 15 section variants per pack.
  * Loaded with static require() so Metro can bundle them.
  */
 
@@ -33,22 +32,21 @@ const RAW_PACKAGES: { id: string; raw: unknown }[] = [
 ];
 
 // ─── Piece → DrumVoiceName mapping ────────────────────────────────────────────
-// Arranger pieces that have no direct WAV equivalent are routed to the
-// closest-sounding available voice.
+// Keep source pieces distinct so DrumKitEngine can choose the matching kit sample.
 const PIECE_TO_VOICE: Record<string, DrumVoiceName> = {
-  kick:         'kick',
-  snare:        'snare',
-  clap:         'rim',       // clap → rim (closest snare-family available)
-  hihat:        'shaker',    // hi-hat closed → shaker
-  'hihat-open': 'tamb',      // hi-hat open → tamborim (brighter, more open)
-  ride:         'tamb',      // ride cymbal → tamborim
-  pandeiro:     'tamb',      // pandeiro → tamborim
-  crash:        'crash',
-  'tom-high':   'tom_hi',
-  'tom-low':    'tom_lo',
-  shaker:       'shaker',
-  tamb:         'tamb',
-  rim:          'rim',
+  kick: 'kick',
+  snare: 'snare',
+  clap: 'clap',
+  hihat: 'hihat',
+  'hihat-open': 'hihat-open',
+  ride: 'ride',
+  pandeiro: 'pandeiro',
+  crash: 'crash',
+  'tom-high': 'tom-high',
+  'tom-low': 'tom-low',
+  shaker: 'shaker',
+  tamb: 'tamb',
+  rim: 'rim',
 };
 
 // ─── Role → ArrangerSectionId mapping ─────────────────────────────────────────
@@ -60,9 +58,19 @@ const ROLE_TO_SECTION: Record<string, ArrangerSectionId> = {
   ending:  'end',
 };
 
+function sectionForRole(role: string, variant: string): ArrangerSectionId | undefined {
+  if (role === 'b') {
+    if (variant === 'C') return 'mainC';
+    if (variant === 'D') return 'mainD';
+  }
+  return ROLE_TO_SECTION[role];
+}
+
 // ─── Types ─────────────────────────────────────────────────────────────────────
 export interface LoopPackageSection {
   section: ArrangerSectionId;
+  variant: string;
+  name: string;
   bars: number;
   stepsPerBar: number;
   hits: MidiStepHit[];
@@ -73,35 +81,33 @@ export interface LoopPackage {
   name: string;
   /** BPM suggested by the original arranger file. */
   bpmPreview: number;
-  sections: Partial<Record<ArrangerSectionId, LoopPackageSection>>;
+  sections: LoopPackageSection[];
 }
 
 // ─── Parser ────────────────────────────────────────────────────────────────────
 function parsePacote(id: string, raw: unknown): LoopPackage {
   const pkg = raw as {
     name: string;
+    bpmPreview: number;
     sections: Array<{
       role: string;
-      part: {
-        bars: number;
-        stepsPerBar: number;
-        bpmPreview: number;
-        events: Array<{ piece: string; step: number; velocity: number }>;
-      };
+      variant: string;
+      name: string;
+      bars: number;
+      stepsPerBar: number;
+      bpmPreview: number;
+      events: Array<{ piece: string; step: number; velocity: number }>;
     }>;
   };
 
-  const sections: Partial<Record<ArrangerSectionId, LoopPackageSection>> = {};
-  let bpmPreview = 80;
+  const sections: LoopPackageSection[] = [];
 
   for (const sec of pkg.sections) {
-    const sectionId = ROLE_TO_SECTION[sec.role];
+    const sectionId = sectionForRole(sec.role, sec.variant);
     if (!sectionId) continue;
 
-    if (sec.part.bpmPreview) bpmPreview = sec.part.bpmPreview;
-
     const hits: MidiStepHit[] = [];
-    for (const ev of sec.part.events) {
+    for (const ev of sec.events) {
       const voice = PIECE_TO_VOICE[ev.piece];
       if (!voice) continue; // unknown piece — skip
       hits.push({
@@ -111,15 +117,17 @@ function parsePacote(id: string, raw: unknown): LoopPackage {
       });
     }
 
-    sections[sectionId] = {
+    sections.push({
       section: sectionId,
-      bars: sec.part.bars,
-      stepsPerBar: sec.part.stepsPerBar,
+      variant: sec.variant,
+      name: sec.name,
+      bars: sec.bars,
+      stepsPerBar: sec.stepsPerBar,
       hits,
-    };
+    });
   }
 
-  return { id, name: pkg.name, bpmPreview, sections };
+  return { id, name: pkg.name, bpmPreview: pkg.bpmPreview, sections };
 }
 
 // ─── Exported catalog ──────────────────────────────────────────────────────────

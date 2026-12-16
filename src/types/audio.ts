@@ -82,27 +82,26 @@ export interface MixerPreset {
 
 export type TimeSignatureId = '4/4' | '3/4' | '6/8' | '2/4';
 
-export type GroovePatternId =
-  | 'click-only'
-  | 'shaker-pulse'
-  | 'soft-cajon'
-  | 'worship-full'
-  | 'ambient-tamb';
-
 export interface LoopSettings {
   bpm: number;
   timeSignature: TimeSignatureId;
   subdivision: boolean;
-  groove: GroovePatternId;
+  metronomeEnabled: boolean;
   clickVolume: number; // 0..1
   grooveVolume: number; // 0..1
 }
 
-export type ArrangerSectionId = 'intro' | 'mainA' | 'mainB' | 'fill' | 'end';
+export type ArrangerSectionId =
+  | 'intro'
+  | 'mainA'
+  | 'mainB'
+  | 'mainC'
+  | 'mainD'
+  | 'fill'
+  | 'fill2'
+  | 'end';
 
-export type FillTargetMode = 'alternate' | 'mainA' | 'mainB' | 'stay';
-
-export type DrumKitId = 'worship-acoustic' | 'cajon-organic' | 'electronic-ambient';
+export type FillTargetMode = 'alternate' | 'mainA' | 'mainB' | 'mainC' | 'mainD' | 'stay';
 
 export type PadSyncTargetTab = 'stay' | 'dual' | 'stage' | 'loops';
 
@@ -114,7 +113,14 @@ export type DrumVoiceName =
   | 'tamb'
   | 'tom_hi'
   | 'tom_lo'
-  | 'crash';
+  | 'crash'
+  | 'clap'
+  | 'hihat'
+  | 'hihat-open'
+  | 'ride'
+  | 'pandeiro'
+  | 'tom-high'
+  | 'tom-low';
 
 export interface MidiStepHit {
   step16: number; // 0-based 16th-note index within pattern
@@ -142,12 +148,13 @@ export interface SequencerConfig {
   syncDelaySec: number;
   targetTabOnSync: PadSyncTargetTab;
   endFadesPad: boolean;
-  fillTarget: FillTargetMode;
-  drumKitId: DrumKitId;
-  /** ID of the active loop package (from loopPackages.ts). null = use built-in grooves. */
+  fillVariantTargets: Partial<Record<string, FillTargetMode>>;
+  /** ID of the active loop package (from loopPackages.ts). null = no package rhythm. */
   activeLoopPackageId: string | null;
-  /** ID of the active external drum kit (from drumKitPackages.ts). null = use built-in WAVs. */
+  /** ID of the active drum kit (from drumKitPackages.ts). Null means no drum samples are selected. */
   activeDrumKitPackageId: string | null;
+  /** Selected variant for each section of the active loop package. */
+  loopSectionVariants: Partial<Record<ArrangerSectionId, string>>;
   steps: SequenceStep[];
   customMidiPatterns: Partial<Record<ArrangerSectionId, ImportedMidiPattern>>;
 }
@@ -169,6 +176,12 @@ export interface AudioClipItem {
   volume: number; // 0..1
 }
 
+export type SetlistIntroMode = 'one-shot' | 'linked';
+
+export type SetlistSoloAction =
+  | { type: 'audio'; clipId: string }
+  | { type: 'section'; section: ArrangerSectionId; variant?: string };
+
 export interface RemoteCatalogItem {
   id: string;
   name: string;
@@ -185,11 +198,15 @@ export interface SetlistSong {
   quality: KeyQuality;
   bpm: number;
   timeSignature: TimeSignatureId;
-  groove?: GroovePatternId;
   /** Kit único (soloKitId). Se definido, ignora layers. */
   kitId?: string;
   /** Mix de camadas salvo. Usado quando kitId não está definido. */
   layers?: LayerConfig[];
+  introClipId?: string;
+  introMode?: SetlistIntroMode;
+  linkedSection?: ArrangerSectionId;
+  linkedVariant?: string;
+  soloAction?: SetlistSoloAction;
   notes?: string;
 }
 

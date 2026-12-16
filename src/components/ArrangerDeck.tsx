@@ -1,10 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { getBeatsPerBar } from '../audio/LoopEngine';
 import { THEME } from '../constants/theme';
 import { usePads } from '../context/PadsContext';
-import type { ArrangerSectionId } from '../types/audio';
+import { DRUM_KIT_PACKAGES } from '../data/drumKitPackages';
+import { LOOP_PACKAGES } from '../data/loopPackages';
+import type { ArrangerSectionId, FillTargetMode } from '../types/audio';
 
 interface ArrangerDeckProps {
   compact?: boolean;
@@ -17,9 +19,38 @@ const SECTION_META: Record<
   intro: { label: 'INTRO', sub: 'Entrada', color: THEME.purple, icon: 'enter-outline' },
   mainA: { label: 'MAIN A', sub: 'Loop Base', color: THEME.cyan, icon: 'repeat' },
   mainB: { label: 'MAIN B', sub: 'Loop Cheio', color: THEME.primary, icon: 'flame-outline' },
-  fill: { label: 'FILL', sub: 'Virada', color: '#FB923C', icon: 'flash-outline' },
+  mainC: { label: 'MAIN C', sub: 'Variação C', color: '#A78BFA', icon: 'sparkles-outline' },
+  mainD: { label: 'MAIN D', sub: 'Variação D', color: '#F472B6', icon: 'flash-outline' },
+  fill: { label: 'FILL 1', sub: 'Virada', color: '#FB923C', icon: 'flash-outline' },
+  fill2: { label: 'FILL 2', sub: 'Tipo de virada 2', color: '#FBBF24', icon: 'return-down-forward-outline' },
   end: { label: 'END', sub: 'Final', color: THEME.danger, icon: 'flag-outline' },
 };
+
+const LOOP_CHOICES = [
+  { id: null, name: 'Internos' },
+  ...LOOP_PACKAGES.map(({ id, name }) => ({ id, name })),
+];
+
+const DRUM_KIT_CHOICES = [
+  { id: null, name: 'Interno' },
+  ...DRUM_KIT_PACKAGES.map(({ id, name }) => ({ id, name })),
+];
+
+const FILL_TARGET_CHOICES: { id: FillTargetMode; label: string }[] = [
+  { id: 'alternate', label: 'AUTO' },
+  { id: 'mainA', label: 'A' },
+  { id: 'mainB', label: 'B' },
+  { id: 'mainC', label: 'C' },
+  { id: 'mainD', label: 'D' },
+  { id: 'stay', label: 'FICA' },
+];
+
+const VARIANT_SECTIONS: { id: ArrangerSectionId; label: string }[] = [
+  { id: 'intro', label: 'INTRO' },
+  { id: 'fill', label: 'FILL' },
+  { id: 'fill2', label: 'FILL 2' },
+  { id: 'end', label: 'END' },
+];
 
 export const ArrangerDeck: React.FC<ArrangerDeckProps> = ({ compact = false }) => {
   const {
@@ -37,6 +68,9 @@ export const ArrangerDeck: React.FC<ArrangerDeckProps> = ({ compact = false }) =
 
   const beatsPerBar = getBeatsPerBar(loopSettings.timeSignature);
   const currentMeta = SECTION_META[arrangerState.currentSection];
+  const activeLoopPackage = LOOP_PACKAGES.find(
+    (item) => item.id === sequencer.activeLoopPackageId
+  );
 
   const renderSectionBtn = (id: ArrangerSectionId, flex = 1) => {
     const meta = SECTION_META[id];
@@ -199,12 +233,189 @@ export const ArrangerDeck: React.FC<ArrangerDeckProps> = ({ compact = false }) =
         </TouchableOpacity>
       </View>
 
-      {/* Row 2: MAIN A | FILL | MAIN B */}
+      {/* Arrangement sections */}
       <View style={[styles.row, { marginTop: compact ? 7 : 10 }]}>
-        {renderSectionBtn('mainA', 1.25)}
-        {renderSectionBtn('fill', 0.9)}
-        {renderSectionBtn('mainB', 1.25)}
+        {renderSectionBtn('mainA')}
+        {renderSectionBtn('mainB')}
+        {renderSectionBtn('mainC')}
+        {renderSectionBtn('mainD')}
       </View>
+      <View style={[styles.row, { marginTop: compact ? 7 : 10 }]}>
+        {renderSectionBtn('fill')}
+        {renderSectionBtn('fill2')}
+      </View>
+
+      {compact && (
+        <View style={styles.quickSelectors}>
+          <Text style={styles.quickSelectorLabel}>PACOTE DE LOOP</Text>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.quickOptionRow}
+          >
+            {LOOP_CHOICES.map((choice) => {
+              const selected = sequencer.activeLoopPackageId === choice.id;
+              return (
+                <TouchableOpacity
+                  key={choice.id ?? 'built-in-loop'}
+                  style={[styles.quickOption, selected && styles.quickOptionActive]}
+                  onPress={() => updateSequencer({ activeLoopPackageId: choice.id })}
+                  activeOpacity={0.75}
+                >
+                  <Text
+                    numberOfLines={1}
+                    style={[styles.quickOptionText, selected && styles.quickOptionTextActive]}
+                  >
+                    {choice.name}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </ScrollView>
+
+          <Text style={styles.quickSelectorLabel}>KIT DE BATERIA PRINCIPAL</Text>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.quickOptionRow}
+          >
+            {DRUM_KIT_CHOICES.map((choice) => {
+              const selected = sequencer.activeDrumKitPackageId === choice.id;
+              return (
+                <TouchableOpacity
+                  key={choice.id ?? 'built-in-drum-kit'}
+                  style={[styles.quickOption, selected && styles.quickOptionActive]}
+                  onPress={() => updateSequencer({ activeDrumKitPackageId: choice.id })}
+                  activeOpacity={0.75}
+                >
+                  <Text
+                    numberOfLines={1}
+                    style={[styles.quickOptionText, selected && styles.quickOptionTextActive]}
+                  >
+                    {choice.name}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </ScrollView>
+          <Text style={styles.quickSelectorHint}>
+            Loop troca no próximo compasso; o kit troca assim que carregar.
+          </Text>
+        </View>
+      )}
+
+      {activeLoopPackage && (
+        <View style={styles.variantSelectors}>
+          <Text style={styles.quickSelectorLabel}>VARIAÇÕES DO LOOP</Text>
+          {VARIANT_SECTIONS.map(({ id, label }) => {
+            const packageSection = id === 'fill2' ? 'fill' : id;
+            const variants = activeLoopPackage.sections.filter(
+              (item) => item.section === packageSection
+            );
+            if (variants.length === 0) return null;
+            const configured = sequencer.loopSectionVariants?.[id];
+            const selected = variants.some((item) => item.variant === configured)
+              ? configured
+              : variants[0].variant;
+
+            return (
+              <View key={id} style={styles.variantRow}>
+                <Text style={styles.variantLabel}>{label}</Text>
+                <ScrollView
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={styles.variantOptions}
+                >
+                  {variants.map((item) => {
+                    const isSelected = selected === item.variant;
+                    return (
+                      <TouchableOpacity
+                        key={`${id}-${item.variant}`}
+                        style={[styles.variantOption, isSelected && styles.variantOptionActive]}
+                        onPress={() =>
+                          updateSequencer({
+                            loopSectionVariants: {
+                              ...sequencer.loopSectionVariants,
+                              [id]: item.variant,
+                            },
+                          })
+                        }
+                        activeOpacity={0.75}
+                      >
+                        <Text
+                          style={[
+                            styles.variantOptionText,
+                            isSelected && styles.quickOptionTextActive,
+                          ]}
+                        >
+                          {item.variant}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </ScrollView>
+              </View>
+            );
+          })}
+          <Text style={styles.quickSelectorLabel}>DESTINO POR TIPO DE FILL</Text>
+          {Array.from(
+            new Set(
+              activeLoopPackage.sections
+                .filter((item) => item.section === 'fill')
+                .map((item) => item.variant)
+            )
+          ).map((variant) => {
+            const targetKey = `${activeLoopPackage.id}:${variant}`;
+            const selectedTarget = sequencer.fillVariantTargets?.[targetKey] ?? 'alternate';
+            return (
+              <View key={`fill-target-${targetKey}`} style={styles.variantRow}>
+                <Text style={styles.variantLabel}>FILL {variant}</Text>
+                <ScrollView
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={styles.variantOptions}
+                >
+                  {FILL_TARGET_CHOICES.map((choice) => {
+                    const isSelected = selectedTarget === choice.id;
+                    return (
+                      <TouchableOpacity
+                        key={`${targetKey}-${choice.id}`}
+                        style={[styles.variantOption, isSelected && styles.variantOptionActive]}
+                        onPress={() =>
+                          updateSequencer({
+                            fillVariantTargets: {
+                              ...sequencer.fillVariantTargets,
+                              [targetKey]: choice.id,
+                            },
+                          })
+                        }
+                        activeOpacity={0.75}
+                      >
+                        <Text
+                          style={[
+                            styles.variantOptionText,
+                            isSelected && styles.quickOptionTextActive,
+                          ]}
+                        >
+                          {choice.label}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </ScrollView>
+              </View>
+            );
+          })}
+          <Text style={styles.variantHint}>
+            {isLoopRunning
+              ? 'A variação troca na próxima cabeça de compasso.'
+              : 'Escolha a variação de cada seção.'}
+          </Text>
+          <Text style={styles.variantHint}>
+            AUTO alterna A↔B ou C↔D conforme o Main atual; cada tipo de fill pode ter destino próprio.
+          </Text>
+        </View>
+      )}
     </View>
   );
 };
@@ -373,6 +584,89 @@ const styles = StyleSheet.create({
   },
   secLabelCompact: {
     fontSize: 11,
+  },
+  quickSelectors: {
+    marginTop: 9,
+    paddingTop: 8,
+    borderTopWidth: 1,
+    borderTopColor: THEME.border,
+    gap: 6,
+  },
+  quickSelectorLabel: {
+    color: THEME.textDim,
+    fontSize: 9,
+    fontWeight: '800',
+    letterSpacing: 0.6,
+  },
+  quickOptionRow: {
+    gap: 6,
+    paddingRight: 4,
+  },
+  quickOption: {
+    maxWidth: 150,
+    paddingHorizontal: 9,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: THEME.surfaceElevated,
+    borderWidth: 1,
+    borderColor: THEME.border,
+  },
+  quickOptionActive: {
+    borderColor: THEME.primary,
+    backgroundColor: THEME.primarySoft,
+  },
+  quickOptionText: {
+    color: THEME.textMuted,
+    fontSize: 10,
+    fontWeight: '700',
+  },
+  quickOptionTextActive: {
+    color: THEME.primary,
+  },
+  quickSelectorHint: {
+    color: THEME.textDim,
+    fontSize: 9,
+  },
+  variantSelectors: {
+    marginTop: 7,
+    gap: 5,
+  },
+  variantRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  variantLabel: {
+    width: 52,
+    color: THEME.textMuted,
+    fontSize: 9,
+    fontWeight: '800',
+  },
+  variantOptions: {
+    gap: 5,
+  },
+  variantOption: {
+    minWidth: 29,
+    alignItems: 'center',
+    paddingHorizontal: 8,
+    paddingVertical: 5,
+    borderRadius: 7,
+    backgroundColor: THEME.surfaceElevated,
+    borderWidth: 1,
+    borderColor: THEME.border,
+  },
+  variantOptionActive: {
+    backgroundColor: THEME.primary,
+    borderColor: THEME.primary,
+  },
+  variantOptionText: {
+    color: THEME.textMuted,
+    fontSize: 10,
+    fontWeight: '800',
+  },
+  variantHint: {
+    color: THEME.textDim,
+    fontSize: 9,
   },
   secSub: {
     color: THEME.textDim,
