@@ -24,6 +24,7 @@ interface ActiveLayerSlot {
   layer: LayerConfig;
   durationSec: number;
   player: AudioPlayer;
+  preloadedNext?: AudioPlayer;
   currentVolume: number;
   targetVolume: number;
   seamCrossfadePending: boolean;
@@ -47,8 +48,9 @@ export interface EngineSnapshot {
   activeQuality: KeyQuality;
 }
 
-const PAD_LOOP_CROSSFADE_MS = 800;
-const PAD_LOOP_CROSSFADE_LEAD_MS = 900;
+const PAD_LOOP_CROSSFADE_MS = 900;
+const PAD_LOOP_CROSSFADE_LEAD_MS = 1000;
+const PAD_LOOP_PRELOAD_LEAD_MS = 3200;
 
 export class PadEngine {
   private activeSlots = new Map<LayerConfig['id'], ActiveLayerSlot>();
@@ -146,6 +148,15 @@ export class PadEngine {
       // Layer disabled -> fade out and remove
       if (!layer.enabled) {
         if (existingSlot) {
+          if (existingSlot.preloadedNext) {
+            this.disposePlayer(existingSlot.preloadedNext);
+            existingSlot.preloadedNext = undefined;
+          }
+          try {
+            existingSlot.player.loop = false;
+          } catch {
+            // ignore
+          }
           this.activeSlots.delete(layer.id);
           this.scheduleFadeOutAndRemove(existingSlot.player, existingSlot.currentVolume, 700);
         }
@@ -155,6 +166,15 @@ export class PadEngine {
       // Layer newly enabled or kit changed while playing -> crossfade layer
       if (!existingSlot || existingSlot.kitId !== layer.kitId) {
         if (existingSlot) {
+          if (existingSlot.preloadedNext) {
+            this.disposePlayer(existingSlot.preloadedNext);
+            existingSlot.preloadedNext = undefined;
+          }
+          try {
+            existingSlot.player.loop = false;
+          } catch {
+            // ignore
+          }
           this.activeSlots.delete(layer.id);
           this.scheduleFadeOutAndRemove(
             existingSlot.player,
@@ -215,6 +235,15 @@ export class PadEngine {
     // Fade out any currently active slots (including any fading-in key if user switched rapidly)
     if (this.activeSlots.size > 0) {
       for (const slot of this.activeSlots.values()) {
+        if (slot.preloadedNext) {
+          this.disposePlayer(slot.preloadedNext);
+          slot.preloadedNext = undefined;
+        }
+        try {
+          slot.player.loop = false;
+        } catch {
+          // ignore
+        }
         this.scheduleFadeOutAndRemove(slot.player, slot.currentVolume, transitionMs);
       }
       this.activeSlots.clear();
@@ -250,6 +279,15 @@ export class PadEngine {
     if (this.activeSlots.size === 0 && this.phase === 'stopped') return;
     const fadeMs = Math.max(250, this.envelope.fadeOutSec * 1000);
     for (const slot of this.activeSlots.values()) {
+      if (slot.preloadedNext) {
+        this.disposePlayer(slot.preloadedNext);
+        slot.preloadedNext = undefined;
+      }
+      try {
+        slot.player.loop = false;
+      } catch {
+        // ignore
+      }
       this.scheduleFadeOutAndRemove(slot.player, slot.currentVolume, fadeMs);
     }
     this.activeSlots.clear();
@@ -260,6 +298,10 @@ export class PadEngine {
   public panicStop(): void {
     this.clearRampsAndTick();
     for (const slot of this.activeSlots.values()) {
+      if (slot.preloadedNext) {
+        this.disposePlayer(slot.preloadedNext);
+        slot.preloadedNext = undefined;
+      }
       this.disposePlayer(slot.player);
     }
     this.activeSlots.clear();
@@ -388,60 +430,97 @@ export class PadEngine {
   ): void {
     const durationSec = status.duration || player.duration || slot.durationSec;
     const rate = Math.max(0.25, player.playbackRate);
+    const preloadSec = (PAD_LOOP_PRELOAD_LEAD_MS / 1000) * rate;
     const leadSec = (PAD_LOOP_CROSSFADE_LEAD_MS / 1000) * rate;
-    if (!Number.isFinite(durationSec) || durationSec <= leadSec * 2) return;
+    if (!Number.isFinite(durationSec) || durationSec <= preloadSec * 1.5) return;
 
     const remainingSec = durationSec - status.currentTime;
-    if (remainingSec > leadSec) {
+    if (remainingSec > preloadSec) {
       slot.seamCrossfadePending = false;
       return;
     }
-    if (slot.seamCrossfadePending) return;
+
+    // Step 1: Preload nextPlayer well ahead of the loop end so ExoPlayer/AVPlayer buffers it
+    if (!slot.preloadedNext) {
+      try {
+        const pre = createAudioPlayer(slot.source, {
+          updateInterval: 100,
+          keepAudioSessionActive: true,
+          preferredForwardBufferDuration: 15,
+        });
+        pre.loop = true;
+        pre.volume = 0;
+        this.applyPitchRate(pre, slot.layer);
+        slot.preloadedNext = pre;
+      } catch (error) {
+        console.warn('[PadEngine] Could not preload next pad loop:', error);
+        return;
+      }
+    }
+
+    if (remainingSec > leadSec || slot.seamCrossfadePending) return;
+
+    const nextPlayer = slot.preloadedNext;
+    // Wait until preloaded player is ready; if near the very end, let native loop=true wrap cleanly
+    if (!nextPlayer.isLoaded) return;
 
     slot.seamCrossfadePending = true;
-    let nextPlayer: AudioPlayer;
-    try {
-      nextPlayer = createAudioPlayer(slot.source, {
-        updateInterval: 100,
-        keepAudioSessionActive: true,
-        preferredForwardBufferDuration: 15,
-      });
-      nextPlayer.loop = true;
-      nextPlayer.volume = 0;
-      this.applyPitchRate(nextPlayer, slot.layer);
-    } catch (error) {
-      console.warn('[PadEngine] Could not prepare the next pad loop for crossfade:', error);
-      return;
-    }
+    slot.preloadedNext = undefined;
 
     const previousPlayer = slot.player;
     const previousVolume = slot.currentVolume;
+    try {
+      previousPlayer.loop = false;
+    } catch {
+      // ignore
+    }
+
     slot.player = nextPlayer;
     slot.currentVolume = 0;
     slot.seamCrossfadePending = false;
     this.watchPlayer(slot, nextPlayer);
     nextPlayer.play();
 
-    this.scheduleRamp({
-      player: previousPlayer,
-      fromVol: previousVolume,
-      toVol: 0,
-      elapsedMs: 0,
-      durationMs: PAD_LOOP_CROSSFADE_MS,
-      curve: 'out',
-      removeOnDone: true,
+    // Start crossfade once nextPlayer is actually outputting audio (or after 120ms max)
+    let started = false;
+    const beginCrossfade = () => {
+      if (started) return;
+      started = true;
+      sub?.remove();
+      clearTimeout(fallbackTimer);
+
+      const fadeMs = Math.max(300, Math.min(PAD_LOOP_CROSSFADE_MS, Math.floor(remainingSec * 850)));
+      this.scheduleRamp({
+        player: previousPlayer,
+        fromVol: previousVolume,
+        toVol: 0,
+        elapsedMs: 0,
+        durationMs: fadeMs,
+        curve: 'out',
+        removeOnDone: true,
+      });
+      this.scheduleRamp({
+        player: nextPlayer,
+        layerId: slot.layerId,
+        fromVol: 0,
+        toVol: slot.targetVolume,
+        elapsedMs: 0,
+        durationMs: fadeMs,
+        curve: 'in',
+        removeOnDone: false,
+      });
+      this.refreshLockScreenMetadata();
+    };
+
+    const sub = nextPlayer.addListener('playbackStatusUpdate', (nextStatus) => {
+      if (nextStatus.playing) {
+        beginCrossfade();
+      }
     });
-    this.scheduleRamp({
-      player: nextPlayer,
-      layerId: slot.layerId,
-      fromVol: 0,
-      toVol: slot.targetVolume,
-      elapsedMs: 0,
-      durationMs: PAD_LOOP_CROSSFADE_MS,
-      curve: 'in',
-      removeOnDone: false,
-    });
-    this.refreshLockScreenMetadata();
+    const fallbackTimer = setTimeout(beginCrossfade, 120);
+    if (nextPlayer.playing) {
+      beginCrossfade();
+    }
   }
 
   private syncActiveVolumes(rampMs: number): void {

@@ -31,6 +31,9 @@ const LOOP_KIT_KICK_GAIN = 2;
 
 class VoicePool {
   private players: AudioPlayer[] = [];
+  private readyAtZero: boolean[] = [];
+  private rewinding: boolean[] = [];
+  private subscriptions: { remove: () => void }[] = [];
   private cursor = 0;
 
   constructor(source: AudioSource, size = 2) {
@@ -38,20 +41,80 @@ class VoicePool {
       const p = createAudioPlayer(source, { updateInterval: 1000, keepAudioSessionActive: true });
       p.loop = false;
       this.players.push(p);
+      this.readyAtZero.push(true);
+      this.rewinding.push(false);
+      this.subscriptions.push(
+        p.addListener('playbackStatusUpdate', (status) => {
+          if (status.didJustFinish && !this.rewinding[i]) {
+            this.parkAtZero(i);
+          }
+        })
+      );
+    }
+  }
+
+  private parkAtZero(idx: number): void {
+    const p = this.players[idx];
+    if (!p) return;
+    this.rewinding[idx] = true;
+    this.readyAtZero[idx] = false;
+    try {
+      p.pause();
+      p.seekTo(0)
+        .then(() => {
+          this.rewinding[idx] = false;
+          this.readyAtZero[idx] = true;
+        })
+        .catch(() => {
+          this.rewinding[idx] = false;
+          this.readyAtZero[idx] = false;
+        });
+    } catch {
+      this.rewinding[idx] = false;
+      this.readyAtZero[idx] = false;
     }
   }
 
   public trigger(volume: number): void {
     if (volume <= 0.01 || this.players.length === 0) return;
-    const p = this.players[this.cursor % this.players.length];
-    this.cursor += 1;
+
+    let chosenIdx = -1;
+    for (let offset = 0; offset < this.players.length; offset++) {
+      const cand = (this.cursor + offset) % this.players.length;
+      if (this.readyAtZero[cand] && !this.rewinding[cand]) {
+        chosenIdx = cand;
+        break;
+      }
+    }
+
+    if (chosenIdx >= 0) {
+      const p = this.players[chosenIdx];
+      this.cursor = (chosenIdx + 1) % this.players.length;
+      this.readyAtZero[chosenIdx] = false;
+      try {
+        p.volume = Math.max(0, Math.min(1, volume));
+        p.play();
+      } catch {
+        // ignore rapid trigger errors
+      }
+      return;
+    }
+
+    const idx = this.cursor % this.players.length;
+    const p = this.players[idx];
+    this.cursor = (idx + 1) % this.players.length;
+    this.readyAtZero[idx] = false;
+    this.rewinding[idx] = true;
     try {
       p.volume = Math.max(0, Math.min(1, volume));
+      p.pause();
       p.seekTo(0)
         .then(() => {
+          this.rewinding[idx] = false;
           p.play();
         })
         .catch(() => {
+          this.rewinding[idx] = false;
           try {
             p.play();
           } catch {
@@ -59,11 +122,19 @@ class VoicePool {
           }
         });
     } catch {
-      // ignore rapid trigger errors
+      this.rewinding[idx] = false;
     }
   }
 
   public dispose(): void {
+    for (const sub of this.subscriptions) {
+      try {
+        sub.remove();
+      } catch {
+        // ignore
+      }
+    }
+    this.subscriptions = [];
     for (const p of this.players) {
       try {
         p.pause();
@@ -73,6 +144,8 @@ class VoicePool {
       }
     }
     this.players = [];
+    this.readyAtZero = [];
+    this.rewinding = [];
   }
 }
 
@@ -119,6 +192,8 @@ export class LoopEngine {
   private targetBars = 0;
   private stopAfterCurrent = false;
   private lastMainSection: MainSectionId = 'mainA';
+  private lastMappedPacoteStep: number | null = null;
+  private lastMappedCustomStep: number | null = null;
   /** Active loop package used for the selected arranger sections. */
   private activePackage: LoopPackage | null = null;
   private pendingLoopPackage: LoopPackage | null = null;
@@ -393,6 +468,8 @@ export class LoopEngine {
     this.pendingBarActions = [];
     this.barInSection = 1;
     this.stopAfterCurrent = false;
+    this.lastMappedPacoteStep = null;
+    this.lastMappedCustomStep = null;
     this.emitArranger();
   }
 
@@ -445,6 +522,8 @@ export class LoopEngine {
     this.applyPendingLoopPackage();
     this.running = true;
     this.stepIndex16 = 0;
+    this.lastMappedPacoteStep = null;
+    this.lastMappedCustomStep = null;
     this.nextStepAtMs = performance.now();
     this.emitArranger();
     this.scheduleNextTick();
@@ -498,6 +577,13 @@ export class LoopEngine {
   private scheduleNextTick(): void {
     if (!this.running) return;
 
+    const stepMs = this.getStep16IntervalMs();
+    const nowBeforeFire = performance.now();
+    // Prevent machine-gun catch-up bursts after a UI/GC pause
+    if (nowBeforeFire - this.nextStepAtMs > stepMs * 1.5) {
+      this.nextStepAtMs = nowBeforeFire;
+    }
+
     const shouldContinue = this.fireStep16(this.stepIndex16);
     if (!shouldContinue) {
       const endedSection = this.currentSection;
@@ -507,7 +593,7 @@ export class LoopEngine {
     }
 
     this.stepIndex16 += 1;
-    this.nextStepAtMs += this.getStep16IntervalMs();
+    this.nextStepAtMs += stepMs;
     const delay = Math.max(6, this.nextStepAtMs - performance.now());
     this.timer = setTimeout(() => this.scheduleNextTick(), delay);
   }
@@ -558,9 +644,9 @@ export class LoopEngine {
 
       // Imported MIDI overrides the selected loop package for its section.
       if (customMidi && customMidi.hits.length > 0) {
-        this.triggerCustomMidiStep(customMidi, step16InBar, gv);
+        this.triggerCustomMidiStep(customMidi, step16InBar, total16InBar, step16, gv);
       } else {
-        if (pkgSection) this.triggerPacoteStep(pkgSection, step16InBar, gv);
+        if (pkgSection) this.triggerPacoteStep(pkgSection, step16InBar, total16InBar, step16, gv);
       }
     }
 
@@ -576,38 +662,87 @@ export class LoopEngine {
     return variants.find((item) => item.variant === selected) ?? variants[0];
   }
 
+  private resolvePatternStepInBar(
+    step16InBar: number,
+    total16InBar: number,
+    stepsPerBar: number,
+    isCustom: boolean
+  ): number | null {
+    if (total16InBar === stepsPerBar) {
+      return step16InBar;
+    }
+    if (total16InBar < stepsPerBar) {
+      // e.g. 3/4 (12 steps) playing a 16-step pattern -> first 12 steps cleanly
+      return step16InBar < stepsPerBar ? step16InBar : null;
+    }
+    // e.g. 6/8 (24 steps) playing a 16-step pattern -> stretch smoothly without mid-bar wrap
+    const mapped = Math.floor((step16InBar * stepsPerBar) / total16InBar);
+    const prev = isCustom ? this.lastMappedCustomStep : this.lastMappedPacoteStep;
+    if (prev === mapped && step16InBar !== 0) {
+      return null;
+    }
+    if (isCustom) this.lastMappedCustomStep = mapped;
+    else this.lastMappedPacoteStep = mapped;
+    return mapped;
+  }
+
   private triggerCustomMidiStep(
     pattern: ImportedMidiPattern,
     step16InBar: number,
+    total16InBar: number,
+    stepTag: number,
     gv: number
   ): void {
+    const mappedInBar = this.resolvePatternStepInBar(
+      step16InBar,
+      total16InBar,
+      pattern.stepsPerBar,
+      true
+    );
+    if (mappedInBar === null) return;
     const barIdx = (this.barInSection - 1) % Math.max(1, pattern.bars);
-    const targetStep = barIdx * pattern.stepsPerBar + (step16InBar % pattern.stepsPerBar);
+    const targetStep = barIdx * pattern.stepsPerBar + mappedInBar;
     for (const hit of pattern.hits) {
       if (hit.step16 === targetStep) {
-        this.triggerDrumVoice(hit.voice, gv * hit.velocity);
+        this.triggerDrumVoice(hit.voice, gv * hit.velocity, stepTag);
       }
     }
   }
 
-  private triggerPacoteStep(sec: LoopPackageSection, step16InBar: number, gv: number): void {
+  private triggerPacoteStep(
+    sec: LoopPackageSection,
+    step16InBar: number,
+    total16InBar: number,
+    stepTag: number,
+    gv: number
+  ): void {
+    const mappedInBar = this.resolvePatternStepInBar(
+      step16InBar,
+      total16InBar,
+      sec.stepsPerBar,
+      false
+    );
+    if (mappedInBar === null) return;
     const barIdx = (this.barInSection - 1) % Math.max(1, sec.bars);
-    const targetStep = barIdx * sec.stepsPerBar + (step16InBar % sec.stepsPerBar);
+    const targetStep = barIdx * sec.stepsPerBar + mappedInBar;
     for (const hit of sec.hits) {
       if (hit.step16 === targetStep) {
-        this.triggerDrumVoice(hit.voice, gv * hit.velocity);
+        this.triggerDrumVoice(hit.voice, gv * hit.velocity, stepTag);
       }
     }
   }
 
-  private triggerDrumVoice(voice: DrumVoiceName, volume: number): void {
+  private triggerDrumVoice(voice: DrumVoiceName, volume: number, stepTag?: number): void {
     if (this.drumKitEngine?.isLoaded()) {
       const gain = voice === 'kick' ? LOOP_KIT_KICK_GAIN : LOOP_KIT_HIT_GAIN;
-      this.drumKitEngine.trigger(voice, Math.min(1, volume * gain));
+      this.drumKitEngine.trigger(voice, Math.min(1, volume * gain), stepTag);
     }
   }
 
   private handleBarBoundary(): 'continue' | 'stop' {
+    this.lastMappedPacoteStep = null;
+    this.lastMappedCustomStep = null;
+
     if (this.queuedSection) {
       const nextSec = this.queuedSection;
       this.queuedSection = null;
@@ -620,11 +755,6 @@ export class LoopEngine {
     }
 
     if (this.targetBars > 0 && this.barInSection >= this.targetBars) {
-      if (this.currentSection === 'fill' || this.currentSection === 'fill2') {
-        this.transitionToSection(this.resolveFillTarget(this.currentSection));
-        return 'continue';
-      }
-
       if (this.currentStepIndex !== null) {
         const steps = this.sequencer.steps;
         const nextIdx = this.currentStepIndex + 1;
@@ -644,6 +774,11 @@ export class LoopEngine {
           this.emitArranger();
           return 'continue';
         }
+      }
+
+      if (this.currentSection === 'fill' || this.currentSection === 'fill2') {
+        this.transitionToSection(this.resolveFillTarget(this.currentSection));
+        return 'continue';
       }
 
       if (this.currentSection === 'intro') {

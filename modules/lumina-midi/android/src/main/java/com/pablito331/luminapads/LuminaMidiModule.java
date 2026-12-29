@@ -33,6 +33,7 @@ import com.facebook.react.modules.core.DeviceEventManagerModule;
 import com.facebook.react.modules.core.PermissionAwareActivity;
 import com.facebook.react.modules.core.PermissionListener;
 
+import java.io.Closeable;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -309,7 +310,7 @@ public class LuminaMidiModule extends ReactContextBaseJavaModule {
             return;
           }
         }
-        midiDevice.close();
+        closeQuietly(midiDevice);
         promise.reject("MIDI_PORT_FAILED", "O Bluetooth conectado não oferece uma saída MIDI.");
       }, mainHandler);
     } catch (IllegalArgumentException error) {
@@ -322,7 +323,7 @@ public class LuminaMidiModule extends ReactContextBaseJavaModule {
   private void connectDevice(MidiDevice device, int portIndex, Promise promise) {
     MidiOutputPort output = device.openOutputPort(portIndex);
     if (output == null) {
-      device.close();
+      closeQuietly(device);
       promise.reject("MIDI_PORT_FAILED", "A entrada MIDI não disponibilizou uma porta de saída.");
       return;
     }
@@ -379,9 +380,9 @@ public class LuminaMidiModule extends ReactContextBaseJavaModule {
         currentPort = output;
       }
       promise.resolve(null);
-    } catch (IOException error) {
-      output.close();
-      device.close();
+    } catch (Exception error) {
+      closeQuietly(output);
+      closeQuietly(device);
       promise.reject("MIDI_CONNECT_FAILED", "Não foi possível conectar à entrada MIDI.", error);
     }
   }
@@ -407,15 +408,19 @@ public class LuminaMidiModule extends ReactContextBaseJavaModule {
   }
 
   private synchronized void closeCurrentInput() {
-    if (currentPort != null) {
-      currentPort.close();
-      currentPort = null;
+    closeQuietly(currentPort);
+    currentPort = null;
+    closeQuietly(currentDevice);
+    currentDevice = null;
+  }
+
+  private static void closeQuietly(Closeable closeable) {
+    if (closeable == null) return;
+    try {
+      closeable.close();
+    } catch (IOException ignored) {
+      // Ignore close failure
     }
-    if (currentDevice != null) {
-      currentDevice.close();
-      currentDevice = null;
-    }
-    currentInput = null;
   }
 
   @Override
